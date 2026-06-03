@@ -1,0 +1,3140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOXD.IO CODE VAULT</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--surface:#0d1321;--border:#1c2d45;--accent:#00e5ff;--purple:#a855f7;--gold:#f59e0b;--green:#22c55e;--red:#ef4444;--text:#cdd9e5;--muted:#4a6078;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,229,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.04) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0;}
+.page{display:none;position:relative;z-index:1;}
+
+/* ── LEARN CODING BUTTON ── */
+.learn-btn{
+  position:fixed;top:18px;right:18px;z-index:999;
+  font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;
+  padding:10px 16px;
+  background:linear-gradient(135deg,rgba(168,85,247,0.25),rgba(0,229,255,0.15));
+  border:1px solid var(--purple);color:#d8b4fe;
+  cursor:pointer;transition:all .25s;
+  box-shadow:0 0 14px rgba(168,85,247,0.35);
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  white-space:nowrap;
+}
+.learn-btn:hover{
+  background:linear-gradient(135deg,rgba(168,85,247,0.5),rgba(0,229,255,0.3));
+  color:#fff;box-shadow:0 0 24px rgba(168,85,247,0.6);
+  border-color:var(--accent);
+}
+
+/* ── LEARN PAGE SPECIFIC STYLES ── */
+.learn-page{max-width:860px;margin:0 auto;padding:0 20px 80px;}
+.learn-section{
+  background:var(--surface);border:1px solid var(--border);
+  margin-bottom:22px;overflow:hidden;
+}
+.learn-section-header{
+  padding:12px 20px;background:rgba(168,85,247,0.08);
+  border-bottom:1px solid var(--border);
+  font-family:'Orbitron',monospace;font-size:11px;font-weight:700;
+  letter-spacing:2px;color:var(--purple);
+}
+.learn-section-body{padding:18px 22px;font-size:14px;line-height:1.75;color:#8fb3cc;}
+.learn-section-body strong{color:var(--text);}
+.learn-section-body code{
+  font-family:'Share Tech Mono',monospace;font-size:12px;
+  background:rgba(0,229,255,0.08);color:var(--accent);
+  padding:1px 6px;border-radius:2px;
+}
+.learn-divider{height:1px;background:linear-gradient(90deg,transparent,var(--purple),transparent);margin:6px 0 18px;}
+.method-table{width:100%;border-collapse:collapse;margin-top:10px;}
+.method-table th{
+  font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;
+  color:var(--muted);text-transform:uppercase;padding:8px 12px;
+  border-bottom:1px solid var(--border);text-align:left;
+}
+.method-table td{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  padding:8px 12px;border-bottom:1px solid rgba(28,45,69,0.5);
+  vertical-align:top;
+}
+.method-table td:first-child{color:var(--accent);}
+.method-table td:last-child{color:#8fb3cc;}
+.method-table tr:last-child td{border-bottom:none;}
+.breakdown-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border-bottom:1px solid rgba(28,45,69,0.5);
+}
+.breakdown-row:last-child{border-bottom:none;}
+.breakdown-code{
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--accent);
+  padding:10px 14px;background:rgba(0,229,255,0.04);
+  border-right:1px solid var(--border);word-break:break-word;
+}
+.breakdown-meaning{
+  font-size:13px;color:#8fb3cc;padding:10px 14px;line-height:1.55;
+}
+@media(max-width:600px){
+  .learn-btn{font-size:9px;padding:8px 10px;top:12px;right:10px;}
+  .breakdown-row{grid-template-columns:1fr;}
+  .breakdown-code{border-right:none;border-bottom:1px solid var(--border);}
+}
+.page.active{display:block;}
+
+/* HOME */
+.home-header{text-align:center;padding:60px 20px 50px;position:relative;z-index:1;}
+.badge{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:4px;color:var(--accent);border:1px solid var(--accent);padding:5px 18px;margin-bottom:22px;box-shadow:0 0 12px rgba(0,229,255,0.3);}
+.site-title{font-family:'Orbitron',monospace;font-size:clamp(28px,7vw,72px);font-weight:900;letter-spacing:5px;background:linear-gradient(135deg,#00e5ff,#a855f7,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.site-sub{margin-top:12px;font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:2px;}
+.site-sub span{color:var(--accent);}
+.hdivider{width:180px;height:1px;margin:26px auto 0;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.stats-row{display:flex;gap:0;justify-content:center;max-width:680px;margin:36px auto 44px;border:1px solid var(--border);position:relative;z-index:1;flex-wrap:wrap;}
+.stat{flex:1;min-width:100px;text-align:center;padding:14px 10px;border-right:1px solid var(--border);}
+.stat:last-child{border-right:none;}
+.stat-n{font-family:'Orbitron',monospace;font-size:22px;color:var(--accent);display:block;}
+.stat-l{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;max-width:1100px;margin:0 auto;padding:0 20px 80px;position:relative;z-index:1;}
+.code-card{background:var(--surface);border:1px solid var(--border);cursor:pointer;transition:border-color .25s,transform .2s,box-shadow .25s;position:relative;overflow:hidden;}
+.code-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,229,255,0.12);}
+.code-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple),var(--accent));opacity:0;transition:opacity .25s;}
+.code-card:hover::before{opacity:1;}
+.card-top{padding:18px 18px 12px;display:flex;gap:12px;align-items:flex-start;}
+.card-icon{font-size:24px;flex-shrink:0;width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:rgba(0,229,255,0.07);border:1px solid var(--border);}
+.card-name{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--accent);margin-bottom:5px;}
+.card-desc{font-size:13px;color:var(--muted);line-height:1.45;}
+.card-footer{padding:9px 18px 13px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);}
+.tag{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;border-radius:2px;}
+.tag-world{background:rgba(168,85,247,0.15);color:var(--purple);border:1px solid rgba(168,85,247,0.35);}
+.tag-block{background:rgba(0,229,255,0.1);color:var(--accent);border:1px solid rgba(0,229,255,0.3);}
+.tag-reward{background:rgba(245,158,11,0.12);color:var(--gold);border:1px solid rgba(245,158,11,0.3);}
+.tag-skin{background:rgba(34,197,94,0.12);color:var(--green);border:1px solid rgba(34,197,94,0.3);}
+.tag-util{background:rgba(239,68,68,0.12);color:var(--red);border:1px solid rgba(239,68,68,0.3);}
+.card-arrow{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--accent);}
+
+/* CODE PAGES */
+.code-page{max-width:960px;margin:0 auto;padding:0 20px 80px;}
+.back-btn{display:inline-flex;align-items:center;gap:8px;margin:28px 0 26px;font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);background:transparent;border:1px solid var(--border);padding:8px 16px;cursor:pointer;transition:color .2s,border-color .2s;text-transform:uppercase;}
+.back-btn:hover{color:var(--accent);border-color:var(--accent);}
+.page-title-wrap{margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--border);}
+.page-icon{font-size:32px;margin-bottom:8px;display:block;}
+.page-title{font-family:'Orbitron',monospace;font-size:clamp(13px,3vw,24px);font-weight:900;letter-spacing:2px;color:var(--accent);margin-bottom:6px;}
+.page-sub{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:2px;}
+.page-desc{margin-top:9px;font-size:14px;color:#7a9ab5;line-height:1.6;}
+.code-block-wrap{background:var(--surface);border:1px solid var(--border);margin-bottom:26px;overflow:hidden;}
+.code-block-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(255,255,255,0.02);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px;}
+.code-block-label{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;}
+.copy-btn{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;background:transparent;border:1px solid var(--accent);color:var(--accent);cursor:pointer;transition:all .2s;}
+.copy-btn:hover{background:var(--accent);color:var(--bg);}
+.copy-btn.ok{border-color:var(--green);color:var(--green);background:rgba(34,197,94,0.1);}
+.code-scroll{overflow:auto;max-height:580px;}
+.code-scroll::-webkit-scrollbar{width:5px;height:5px;}
+.code-scroll::-webkit-scrollbar-track{background:var(--bg);}
+.code-scroll::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px;}
+pre{font-family:'Share Tech Mono',monospace;font-size:12.5px;line-height:1.75;padding:20px 22px;color:#8fb3cc;white-space:pre;tab-size:2;}
+footer{text-align:center;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);padding:28px;border-top:1px solid var(--border);position:relative;z-index:1;}
+footer span{color:var(--accent);}
+@media(max-width:600px){.site-title{font-size:26px;}.cards-grid{grid-template-columns:1fr;}pre{font-size:11px;}}
+</style>
+</head>
+<body>
+
+<!-- LEARN CODING BUTTON (always visible) -->
+<button class="learn-btn" onclick="goTo('page-learn')">// LEARN CODING</button>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="page-home" class="page active">
+  <div class="home-header">
+    <div class="badge">BLOXD.IO // CODE VAULT</div>
+    <h1 class="site-title">CODE VAULT</h1>
+    <p class="site-sub">[ <span>BLOXD.IO</span> — WORLD SCRIPTS &amp; CODE BLOCKS ]</p>
+    <div class="hdivider"></div>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><span class="stat-n">26</span><span class="stat-l">Total Codes</span></div>
+    <div class="stat"><span class="stat-n">13</span><span class="stat-l">World Scripts</span></div>
+    <div class="stat"><span class="stat-n">5</span><span class="stat-l">Code Blocks</span></div>
+    <div class="stat"><span class="stat-n">8</span><span class="stat-l">Utilities</span></div>
+  </div>
+  <div class="cards-grid">
+
+    <div class="code-card" onclick="goTo('page-smp')">
+      <div class="card-top"><div class="card-icon">&#9876;&#65039;</div><div><div class="card-name">// ADVANCED SMP SYSTEM</div><div class="card-desc">Full durability tracking for armor, weapons &amp; tools. Totem of undying, iron chest, hang glider, Aura XP repair.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-crystal-world')">
+      <div class="card-top"><div class="card-icon">&#128142;</div><div><div class="card-name">// CRYSTAL PVP WORLD CODE</div><div class="card-desc">End crystal &amp; anchor explosions, kill tracker, rank system (Rookie&#8594;Myth), leaderboard, totem, auto arena reset.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-crystal-block')">
+      <div class="card-top"><div class="card-icon">&#128230;</div><div><div class="card-name">// CRYSTAL PVP CODE BLOCK</div><div class="card-desc">Full kit: Diamond sword, obsidian, end crystals, anchors, gaples, totems, full armor + random arena teleport.</div></div></div>
+      <div class="card-footer"><span class="tag tag-block">CODE BLOCK</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-gojo-world')">
+      <div class="card-top"><div class="card-icon">&#128065;&#65039;</div><div><div class="card-name">// GOJO SATORU WORLD CODE</div><div class="card-desc">Blue (attract), Red (repel), Purple (1250 dmg), Infinite Void domain expansion. Particles &amp; cooldowns.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-gojo-block')">
+      <div class="card-top"><div class="card-icon">&#10024;</div><div><div class="card-name">// GOJO SATORU CODE BLOCK</div><div class="card-desc">Activates Gojo mode, gives Blue / Red / Purple / Infinite Void ceramic items, speed boost &amp; blue camera tint.</div></div></div>
+      <div class="card-footer"><span class="tag tag-block">CODE BLOCK</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-bot')">
+      <div class="card-top"><div class="card-icon">&#129302;</div><div><div class="card-name">// THEOBALD'S PVP BOT</div><div class="card-desc">Smart AI NPC with strafing, crit sync, aim distraction &amp; 500 HP. Type !spawn in chat to summon it.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-reward')">
+      <div class="card-top"><div class="card-icon">&#129747;</div><div><div class="card-name">// REWARD WORLD CODE</div><div class="card-desc">Awards 5 Gold Coins to any player who kills another player, with a gold message notification on kill.</div></div></div>
+      <div class="card-footer"><span class="tag tag-reward">REWARD</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-snowman')">
+      <div class="card-top"><div class="card-icon">&#9924;</div><div><div class="card-name">// SNOWMAN SKIN CODE</div><div class="card-desc">Transforms your player into a snowman with a carved pumpkin head, snow body, rope arms and coal buttons.</div></div></div>
+      <div class="card-footer"><span class="tag tag-skin">SKIN / CODE BLOCK</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-cps')">
+      <div class="card-top"><div class="card-icon">&#128290;</div><div><div class="card-name">// CPS COUNTER CODE</div><div class="card-desc">Tracks each player's clicks per second in real time and displays CPS on screen for every player.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-snowfall')">
+      <div class="card-top"><div class="card-icon">&#10052;</div><div><div class="card-name">// SNOWFALL CODE</div><div class="card-desc">Creates a large-scale particle snowfall effect around a position. Great for winter-themed worlds.</div></div></div>
+      <div class="card-footer"><span class="tag tag-block">CODE BLOCK</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-fps')">
+      <div class="card-top"><div class="card-icon">&#9881;&#65039;</div><div><div class="card-name">// FPS BOOSTER CODE</div><div class="card-desc">Reduces visual load on each client. Hides far players, clears UI clutter, limits zoom, and simplifies skybox.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-mace')">
+      <div class="card-top"><div class="card-icon">&#128296;</div><div><div class="card-name">// MACE CODE</div><div class="card-desc">Type !mace to get a Moonstone Mace. Smash from above for bonus damage + wind burst particle effect on hit.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-mace-axe')">
+      <div class="card-top"><div class="card-icon">&#128481;&#65039;</div><div><div class="card-name">// MACE CODE MOONSTONE AXE</div><div class="card-desc">Converts the Moonstone Axe into a mace. Jump for a super-jump, smash enemies with 40 dmg + slowness stun.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-starterkit')">
+      <div class="card-top"><div class="card-icon">&#127873;</div><div><div class="card-name">// STARTER KIT FOR A SMP</div><div class="card-desc">Gives a new player wood armor, stone tools, stone sword, and 16 wood. Perfect for SMP world beginners.</div></div></div>
+      <div class="card-footer"><span class="tag tag-block">CODE BLOCK</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-climates')">
+      <div class="card-top"><div class="card-icon">&#127785;</div><div><div class="card-name">// DIFFERENT CLIMATES</div><div class="card-desc">Dynamic weather system: Clear, Rain, and Snow Storm with cycling skyboxes, fog, particles, shop, and economy.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-killaura')">
+      <div class="card-top"><div class="card-icon">&#127895;</div><div><div class="card-name">// KILL AURA</div><div class="card-desc">Auto-damages all nearby entities within a set reach whenever an allowed player clicks. Configurable reach and attack speed.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-cartpvp')">
+      <div class="card-top"><div class="card-icon">&#128668;</div><div><div class="card-name">// CART PVP CODE</div><div class="card-desc">Fully functional minecart system with Rails, Powered Rails, TNT Minecarts, custom crafting recipes and explosion physics.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-craftableguns')">
+      <div class="card-top"><div class="card-icon">&#128299;</div><div><div class="card-name">// CRAFTABLE GUNS</div><div class="card-desc">Adds crafting recipes for AK-47, M16, MP40, TAR-21, M1911, Double Barrel, AWP, Minigun and Ammo at a Workbench.</div></div></div>
+      <div class="card-footer"><span class="tag tag-block">CODE BLOCK</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-restock')">
+      <div class="card-top"><div class="card-icon">&#127959;&#65039;</div><div><div class="card-name">// ON /RESTOCK YOU GET UHC KIT</div><div class="card-desc">Type /restock to receive full Diamond armor, enchanted sword, pickaxe, axe, nets, spikes, food and healing potions.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-customshop')">
+      <div class="card-top"><div class="card-icon">&#127978;</div><div><div class="card-name">// CUSTOM SHOP</div><div class="card-desc">Gold Coin shop with Building Blocks, PVP items and Coin Exchange categories. Gold Coins craftable with 2 Gold Bars.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-chunkeffects')">
+      <div class="card-top"><div class="card-icon">&#127774;</div><div><div class="card-name">// CUSTOM EFFECT ON EACH CHUNK</div><div class="card-desc">Assigns a random effect (Speed, Poison, Blindness, etc.) to each 32-block chunk. Changes when you enter a new chunk.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-sandfalls')">
+      <div class="card-top"><div class="card-icon">&#127757;</div><div><div class="card-name">// PHYSICS FOR SAND</div><div class="card-desc">Real falling block physics for Sand, Red Sand and Diamond Ore. Blocks fall floor by floor with gravity, acceleration and chain reactions.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-snowgolem')">
+      <div class="card-top"><div class="card-icon">&#9924;</div><div><div class="card-name">// SNOW GOLEM CODE</div><div class="card-desc">Place Carved Pumpkin on top of 2 Snow blocks to summon a real Snow Golem mob with pumpkin head skin, snowball attacks and snow trail.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-admincommands')">
+      <div class="card-top"><div class="card-icon">&#128737;&#65039;</div><div><div class="card-name">// ADMIN COMMANDS</div><div class="card-desc">Full admin command system: !tp, !kill, !forcerespawn, !health, !giveitem, !bring. Allowed players list, partial name matching and !cmds help menu.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-report')">
+      <div class="card-top"><div class="card-icon">&#128680;</div><div><div class="card-name">// WRITE /REPORT IN THE CHAT</div><div class="card-desc">Players type /report [player] [reason] to send an alert directly to the admin in game. Includes usage validation and confirmation message.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+    <div class="code-card" onclick="goTo('page-customchat')">
+      <div class="card-top"><div class="card-icon">&#128172;</div><div><div class="card-name">// CUSTOM CHAT</div><div class="card-desc">Full custom chat system with private whispers, player selection dropdown, muted tag toggle, cooldown anti-spam and in-game shop UI.</div></div></div>
+      <div class="card-footer"><span class="tag tag-world">WORLD CODE</span><span class="card-arrow">OPEN &#8594;</span></div>
+    </div>
+
+  </div>
+  <footer>BLOXD.IO <span>//</span> CODE VAULT &nbsp;&#183;&nbsp; 26 CODES &nbsp;&#183;&nbsp; CLICK ANY CARD TO VIEW</footer>
+</div>
+
+
+<!-- ═══════════ SMP PAGE ═══════════ -->
+<div id="page-smp" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#9876;&#65039;</span>
+    <div class="page-title">// ADVANCED SMP SYSTEM</div>
+    <div class="page-sub">DURABILITY &#8226; TOTEM &#8226; IRON CHEST &#8226; MOB EVENTS</div>
+    <div class="page-desc">Full item durability tracking for armor, weapons &amp; tools. Totem of undying, iron chest, hang glider durability, Aura XP repair, and Gold Watermelon Stag mob events.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b1" onclick="copyIt('p1','b1')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p1">const SHOW_DURABILITY = true;
+const POTION_DURATION = 300000;
+const SPLASH_DURATION = 30000000000;
+const GLIDER_DURABILITY_INTERVAL = 1000;
+const DURABILITY_WARN_RATIO = 0.15;
+
+const ON_JOIN_INSTRUCTIONS = [
+  { str: "Welcome To R2G Land [Still In Progress Fr Fr\n", style: { color: "springgreen", fontSize: "18px" } },
+  { str: "\nThis Is The Best Game On Bloxd.io!\nIf Ur Unsure How To Play Ask Anyone, Everyone Is Kind!" }
+];
+
+const playerSetup = {};
+
+const ITEM_DATA = {
+  Chestplate:    { materials: ["Wood","Iron","Gold","Diamond"], durability: [64,128,256,512] },
+  Leggings:      { materials: ["Wood","Iron","Gold","Diamond"], durability: [64,128,256,512] },
+  Boots:         { materials: ["Wood","Iron","Gold","Diamond"], durability: [64,128,256,512] },
+  Helmet:        { materials: ["Wood","Iron","Gold","Diamond"], durability: [64,128,256,512] },
+  Gauntlets:     { materials: ["Wood","Iron","Gold","Diamond"], durability: [64,128,256,512] },
+  Sword:         { materials: ["Wood","Stone","Iron","Gold","Diamond","Knight"], durability: [64,128,256,512,1024,1024] },
+  Pickaxe:       { materials: ["Wood","Stone","Iron","Golem","Gold","Diamond","Moonstone"], durability: [128,256,512,512,1024,2048,4096] },
+  Axe:           { materials: ["Wood","Stone","Iron","Gold","Diamond","Moonstone","Artisan"], durability: [128,256,512,1024,2048,4096,Infinity] },
+  Spade:         { materials: ["Wood","Stone","Iron","Gold","Diamond"], durability: [128,256,512,1024,2048] },
+  Hoe:           { materials: ["Wood","Stone","Iron","Gold","Diamond"], durability: [128,256,512,1024,2048] },
+  Bow:           { materials: ["Wood","Stone","Iron","Gold","Diamond"], durability: [64,128,256,512,1024] },
+  Crossbow:      { materials: ["Wood","Stone","Iron","Gold","Diamond"], durability: [64,128,256,512,1024] },
+  "Hang Glider": { materials: ["Wood","Iron","Gold","Diamond"], durability: [256,512,1024,2048] }
+};
+
+const REPAIR_DATA = {
+  "Wood":      ["Maple Wood Planks","Pine Wood Planks","Spectral Wood Planks","Cherry Wood Planks",
+                "Aspen Wood Planks","Plum Wood Planks","Palm Wood Planks","Pear Wood Planks","Cedar Wood Planks","Mango Wood Planks"],
+  "Iron":      "Iron Bar",
+  "Gold":      "Gold Bar",
+  "Stone":     "Messy Stone",
+  "Diamond":   "Diamond",
+  "Moonstone": "Moonstone Fragment"
+};
+
+const AURA_REPAIR_DATA = {
+  "Aura XP Fragment": 5, "Aura XP Orb": 15, "Aura XP Potion": 45, "Aura XP Potion II": 90
+};
+
+function isValidItem(text) {
+  if (typeof text != "string") return false;
+  const parts = text.trim().split(" ");
+  for (let i = 1; i <= Math.min(3, parts.length); i++) {
+    const itemType = parts.slice(-i).join(" ");
+    const material = parts.slice(0, parts.length - i).join(" ");
+    if (ITEM_DATA[itemType]?.materials.includes(material)) return true;
+  }
+  return false;
+}
+
+function armorDurability(p) {
+  for (let i = 46; i < 51; i++) {
+    let item = api.getItemSlot(p, i);
+    if (!item) continue;
+    let max = getDurability(item.name);
+    let d = item.attributes.customAttributes.durability ?? max;
+    d -= 1 + (Math.random() > 0.8 ? 1 : 0);
+    if (d <= 0) { api.setItemSlot(p, i, "Air"); itemBreakSound(p); }
+    else {
+      item.attributes.customAttributes.durability = d;
+      item.attributes.customDescription = `Durability: ${d}/${max}`;
+      api.setItemSlot(p, i, item.name, item.amount, item.attributes);
+    }
+  }
+  displayDurability(p);
+}
+
+function getDurability(text) {
+  if (typeof text != "string") return null;
+  const parts = text.trim().split(" ");
+  for (let i = 1; i <= Math.min(3, parts.length); i++) {
+    const itemType = parts.slice(-i).join(" ");
+    const material = parts.slice(0, parts.length - i).join(" ");
+    const item = ITEM_DATA[itemType];
+    if (item) { const index = item.materials.indexOf(material); if (index !== -1) return item.durability[index]; }
+  }
+  return "---";
+}
+
+function onPlayerDamagingOtherPlayer(p, o, d, i, b) {
+  if ((i == "Poison Potion" || i == "Brain Rot Potion") && api.getHealth(o) - d <= 0) api.setHealth(o, 1 + d);
+  if (i.includes("Potion")) return;
+  armorDurability(o); heldDurability(p);
+}
+function onPlayerDamagingMob(p) { heldDurability(p); }
+function onMobDamagingPlayer(_, p, d, i) {
+  if ((i == "Poison Potion" || i == "Brain Rot Potion") && api.getHealth(p) - d <= 0) api.setHealth(p, 1 + d);
+  if (i.includes("Potion")) return;
+  armorDurability(p);
+}
+
+function heldDurability(p) {
+  let s = api.getSelectedInventorySlotI(p);
+  let item = api.getItemSlot(p, s);
+  if (!item || !isValidItem(item.name)) return;
+  let max = getDurability(item.name);
+  let d = item.attributes.customAttributes.durability ?? max;
+  d -= 1;
+  if (d <= 0) { api.setItemSlot(p, s, "Air"); itemBreakSound(p); }
+  else {
+    item.attributes.customAttributes.durability = d;
+    item.attributes.customDescription = `Durability: ${d}/${max}`;
+    api.setItemSlot(p, s, item.name, item.amount, item.attributes);
+  }
+  displayDurability(p);
+}
+
+function displayDurability(p) {
+  if (!playerSetup[p].sd) { api.setClientOption(p, "crosshairText", ""); return; }
+  let space = { str: " ".repeat(40), style: { fontSize: "3vw" } };
+  let style = { fontSize: "3vw" };
+  let items = [];
+  for (let i = 46; i < 51; i++) items.push(api.getItemSlot(p, i));
+  items.push(api.getHeldItem(p));
+  let max = [];
+  items.forEach(i => max.push(getDurability(i?.name ?? "")));
+  let text = [{ str: "\n".repeat(20), style: { fontSize: "1vh" } }];
+  for (let i = 0; i < 6; i++) {
+    let d = items[i]?.attributes?.customAttributes?.durability ?? max[i];
+    text.push(...[space, { icon: items[i]?.name ?? "", style: style },
+      { str: durabilityFormat(items[i], playerSetup[p].df, d, max[i]), style: { color: (d/max[i]>0.15)||d=="---"?"white":"red" } },
+      { str: "\n", style: { fontSize: "1vw" } }]);
+  }
+  api.setClientOption(p, "crosshairText", text);
+}
+
+ticks = 0;
+tick = function() {
+  if (ticks++ % 20 == 0) api.getPlayerIds().forEach(p => displayDurability(p));
+  if (ticks % Math.round(GLIDER_DURABILITY_INTERVAL / 50) == 0) api.getPlayerIds().forEach(gliderDurability);
+  for (const e of operations) e.func?.(e);
+};
+
+function onPlayerJoin(p) {
+  api.editItemCraftingRecipes(p, "Cornbread", [{ requires: [{ items: ["Corn"], amt: 2 }, { items: ["Bread"], amt: 1 }], produces: 1, station: ["Workbench"] }]);
+  api.setClientOption(p, "potionEffectDuration", POTION_DURATION);
+  api.setClientOption(p, "splashPotionEffectDuration", SPLASH_DURATION);
+  playerSetup[p] = { df: "relative", sd: true };
+  api.sendMessage(p, ON_JOIN_INSTRUCTIONS);
+}
+
+function gliderDurability(p) {
+  let slot = api.getSelectedInventorySlotI(p);
+  let item = api.getItemSlot(p, slot);
+  if (!item || !item.name.includes("Hang Glider") || api.getBlockTypesPlayerStandingOn(p).length > 0) return;
+  let max = getDurability(item.name);
+  let d = item.attributes.customAttributes.durability ?? max;
+  d -= 1;
+  if (d <= 0) api.setItemSlot(p, slot, "Air");
+  else { item.attributes.customAttributes.durability = d; item.attributes.customDescription = `Durability: ${d}/${max}`; api.setItemSlot(p, slot, item.name, item.amount, item.attributes); }
+}
+
+function durabilityFormat(item, format, d, max) {
+  if (format == "absolute") return isValidItem(item?.name) ? (" " + d + "/" + max) : " ---";
+  else return isValidItem(item?.name) ? " " + Math.ceil((d / max) * 100) + "%" : " ---";
+}
+
+function onPlayerFinishChargingItem(p, done, item) {
+  if (!done) return;
+  if (AURA_REPAIR_DATA[item]) repairArmor(p, AURA_REPAIR_DATA[item]);
+  if (isValidItem(item)) heldDurability(p);
+  if (item == "Cornbread") { api.applyEffect(p, "Health Regen", 5000, { inbuiltLevel: 2 }); api.applyEffect(p, "Damage Reduction", 6000, {}); }
+}
+
+function repairArmor(p, amount) {
+  for (let i = 46; i < 51; i++) {
+    let item = api.getItemSlot(p, i); if (!item) continue;
+    let max = getDurability(item.name); let d = item.attributes.customAttributes.durability ?? max;
+    d += amount; if (d > max) d = max;
+    item.attributes.customAttributes.durability = d; item.attributes.customDescription = `Durability: ${d}/${max}`;
+    api.setItemSlot(p, i, item.name, item.amount, item.attributes);
+  }
+  displayDurability(p);
+}
+
+function itemBreakSound(p) {
+  api.broadcastSound("glass", 0.5, 1.6, { playerIdOrPos: p });
+  api.broadcastSound("pickUp", 0.8, 0.8, { playerIdOrPos: p });
+  api.broadcastSound("hit", 0.8, 2, { playerIdOrPos: p });
+}
+
+function onWorldSpawnMob(m) {
+  if (Math.random() <= 0.075 && api.getEntityType(m) == "Stag") {
+    let p = api.getPosition(m); api.despawnMob(m); api.attemptSpawnMob("Gold Watermelon Stag", ...p);
+  }
+}
+
+function onPlayerKilledMob(p, m) {
+  if (Math.random() <= 0.25 && api.getEntityType(m) == "Gold Watermelon Stag") {
+    api.createItemDrop(...api.getPosition(m), "Yellow Paintball", 1, false, { customDisplayName: "Totem of Undying", customDescription: "Right Click to apply to offhand." });
+  }
+}
+
+function onAttemptKillPlayer(p, o) {
+  if (api.getEffects(p).includes("Totem")) {
+    let [x, y, z] = api.getPosition(p); y += 1;
+    api.playParticleEffect({ dir1:[-1,-1,-1],dir2:[1,1,1],pos1:[x+2,y+1.5,z+2],pos2:[x-2,y-1.5,z-2],texture:"glint",minLifeTime:0.5,maxLifeTime:2,minEmitPower:4,maxEmitPower:6,minSize:0.1,maxSize:0.5,manualEmitCount:85,gravity:[0,-10,0],colorGradients:[{timeFraction:0,minColor:[211,214,0,0.5],maxColor:[0,255,0,0.8]}],velocityGradients:[{timeFraction:1,factor:0.2,factor2:1}],blendMode:1 });
+    api.applyEffect(p, "Health Regen", 8000, { inbuiltLevel: 9 });
+    api.applyEffect(p, "Damage Reduction", 8000, { inbuiltLevel: 7 });
+    api.removeEffect(p, "Totem");
+    return "preventDeath";
+  }
+}</pre></div></div>
+</div></div>
+
+<!-- ═══════════ CRYSTAL WORLD ═══════════ -->
+<div id="page-crystal-world" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#128142;</span>
+    <div class="page-title">// CRYSTAL PVP WORLD CODE</div>
+    <div class="page-sub">EXPLOSIONS &#8226; KILL TRACKER &#8226; RANK SYSTEM &#8226; AUTO RESET</div>
+    <div class="page-desc">End Crystal + Anchor explosions, kill/death/streak tracker, rank system Rookie to Myth, leaderboard, totem system, staff ranks, and automatic arena reset every 24000 ticks.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b2" onclick="copyIt('p2','b2')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p2">const CANNON_FIRE_SOUND = 'cannonFire3';
+const EXPLOSIVE_BLOCK_1 = 'Golden Decoration';
+const EXPLOSIVE_BLOCK_2 = 'Bouncy Bomb Block';
+const ANCHOR_BLOCK_2 = 'Obsidian';
+const ANCHOR_DMG = 15;
+const CRYSTAL_DMG = 22;
+const VALID_ANCHORS_CRYSTAL = [ANCHOR_BLOCK_2];
+const TOTEM_ITEM = "Yellow Wood Gauntlets";
+const TOTEM_SLOT = 48;
+
+const ADMIN=[""],Diggerlol=[""],HT1=[""],LT1=[""],HT2=[""],LT2=[""],HT3=[""],LT3=[""],HT4=[""],LT4=[""],HT5=[""],LT5=[""],YT=[""],TM=[""];
+
+function sAPI(f,...a){try{return f?f(...a):null}catch(e){return null}}
+
+onPlayerChat=(e,t,c)=>{
+  if(c&&c.includes("Tribe"))return true;
+  let msgl=t.toLowerCase(), playerName=api.getEntityName(e);
+  if(msgl==="!arena"){let x=Math.floor(Math.random()*(970-880+1))+880,z=Math.floor(Math.random()*(-900-(-980)+1))+(-980);api.setPosition(e,x,151.5,z);return false;}
+  if(msgl==="!totem"){api.giveItem(e,"Yellow Wood Gauntlets",10,{customDisplayName:"totem",customAttributes:{enchantments:{"Protection":3},enchantmentTier:"Tier 3"}});return false;}
+  const staffRanks=[["ADMIN",ADMIN,"#FF0000"],["Diggerlol",Diggerlol,"#A0A0A0"],["HT1",HT1,"#FFD700"],["LT1",LT1,"#DAA520"],["HT2",HT2,"#FFFFFF"],["LT2",LT2,"#D3D3D3"],["HT3",HT3,"#00BFFF"],["LT3",LT3,"#1E90FF"],["HT4",HT4,"#32CD32"],["LT4",LT4,"#228B22"],["HT5",HT5,"#AAAAAA"],["LT5",LT5,"#888888"],["YT",YT,"#FF4500"],["MOD",TM,"#6BFBFF"]];
+  let stats=getStats(e),killRank=getRank(stats),killColor=getRankColor(killRank),staffMatch=staffRanks.find(r=>r[1].includes(playerName)),chatComponents=[];
+  if(staffMatch){chatComponents.push({str:"[",style:{color:"white"}});chatComponents.push({str:staffMatch[0],style:{color:staffMatch[2],fontWeight:"bold"}});chatComponents.push({str:"-",style:{color:"white"}});chatComponents.push({str:killRank,style:{color:killColor,fontWeight:"bold"}});chatComponents.push({str:"] ",style:{color:"white"}});}
+  else{chatComponents.push({str:`[${killRank}] `,style:{color:killColor,fontWeight:"bold"}});}
+  api.broadcastMessage([...chatComponents,{str:`${playerName}: `,style:{color:"white"}},{str:t,style:{color:"white"}}]);
+  return false;
+};
+
+function getRank(st){const k=st.kills;if(k>=2000)return"Myth";if(k>=1000)return"Legend";if(k>=500)return"Champ";if(k>=200)return"Elite";if(k>=100)return"Warrior";if(k>=50)return"Fighter";if(k>=25)return"Brave";return"Rookie";}
+function getRankColor(r){return{"Rookie":"gray","Brave":"#1E90FF","Fighter":"#00FF00","Warrior":"#FFD700","Elite":"#FF8C00","Champ":"#FF4500","Legend":"#B94AED","Myth":"#00FFFF"}[r]||"white";}
+function getStats(id){const s=sAPI(api.getMoonstoneChestItemSlot,id,0)?.attributes?.customAttributes||{};return{kills:Number(s.kills)||0,deaths:Number(s.deaths)||0,killstreak:Number(s.killstreak)||0};}
+function setStats(id,st){sAPI(api.setMoonstoneChestItemSlot,id,0,"Book",1,{customDisplayName:"Player Stats",customAttributes:{kills:Number(st.kills)||0,deaths:Number(st.deaths)||0,killstreak:Number(st.killstreak)||0}});}
+function updateLeaderboard(){const pIds=api.getPlayerIds()||[];const ps=pIds.map(p=>{const s=getStats(p);return{id:p,name:api.getEntityName(p),kills:s.kills,rank:getRank(s),streak:s.killstreak};});ps.sort((a,b)=>b.kills-a.kills);pIds.forEach(p=>{ps.slice(0,10).forEach(pl=>{api.setTargetedPlayerSettingForEveryone(pl.id,"lobbyLeaderboardValues",{rank:pl.rank,name:pl.name,streak:pl.streak,kills:pl.kills,sortPriority:pl.kills});});});}
+const Sidebar={update(i){const s=getStats(i),r=getRank(s),name=api.getEntityName(i),o=(api.getPlayerIds()||[]).length;api.setClientOption(i,"RightInfoText",[{str:" crystal-pvp\n",style:{color:"#52F7F5",fontWeight:"bold",fontSize:"18px",fontStyle:"italic"}},{str:"*> Name: ",style:{color:"#FFFFFF",fontStyle:"italic"}},{str:`${name}\n`,style:{color:"#00BFFF",fontWeight:"bold",fontStyle:"italic"}},{str:"*> Rank: ",style:{color:"#FFFFFF",fontStyle:"italic"}},{str:`${r}\n`,style:{color:getRankColor(r),fontWeight:"bold",fontStyle:"italic"}},{str:"*> Streak: ",style:{color:"#FFFFFF",fontStyle:"italic"}},{str:`${s.killstreak}\n`,style:{color:"#FFD700",fontWeight:"bold",fontStyle:"italic"}},{str:"*> Kills: ",style:{color:"#FFFFFF",fontStyle:"italic"}},{str:`${s.kills}\n`,style:{color:"#FF4444",fontWeight:"bold",fontStyle:"italic"}},{str:"*> Deaths: ",style:{color:"#FFFFFF",fontStyle:"italic"}},{str:`${s.deaths}\n`,style:{color:"#AAAAAA",fontWeight:"bold",fontStyle:"italic"}}]);}};
+
+function triggerTotem(dp,dd){const held=api.getItemSlot(dp,TOTEM_SLOT);if(!held||held.name!==TOTEM_ITEM)return false;if(api.getHealth(dp)-dd<=15){api.setHealth(dp,40);const effects=api.getEffects(dp)||[];for(const e of effects)api.removeEffect(dp,e);api.applyEffect(dp,"Health Regen",10000,{inbuiltLevel:3});api.applyEffect(dp,"Haste",null,{inbuiltLevel:2});api.applyEffect(dp,"Damage Reduction",5000,{inbuiltLevel:3});api.setItemSlot(dp,TOTEM_SLOT,"Air",1);return true;}return false;}
+function handleKill(victim,attacker){const vs=getStats(victim);vs.deaths++;vs.killstreak=0;setStats(victim,vs);Sidebar.update(victim);if(attacker&&attacker!==victim){const as=getStats(attacker);as.kills++;as.killstreak++;setStats(attacker,as);Sidebar.update(attacker);}updateLeaderboard();}
+function onPlayerDamagingOtherPlayer(attacker,victim,damage){if(triggerTotem(victim,damage))return"preventDamage";if(api.getHealth(victim)-damage<=0)handleKill(victim,attacker);return damage;}
+function handleExplosion(pid,bp,isCrystal){api.playSound(pid,CANNON_FIRE_SOUND,0.5,1);const pIds=api.getPlayerIds();const c1=isCrystal?[bp[0]-3,bp[1],bp[2]-3]:[bp[0]-2,bp[1]-2,bp[2]-2],c2=isCrystal?[bp[0]+4,bp[1]+5,bp[2]+4]:[bp[0]+3,bp[1]+3,bp[2]+3],dmg=isCrystal?CRYSTAL_DMG:ANCHOR_DMG;const ents=api.getEntitiesInRect(c1,c2);for(let id of ents){if(pIds.includes(id)&&api.isAlive(id)){if(isCrystal&&api.getPosition(id)[1]<bp[1]-0.5)continue;if(!triggerTotem(id,dmg)){api.applyHealthChange(id,-dmg,pid);if(api.getHealth(id)<=0)handleKill(id,pid);if(isCrystal){const pos=api.getPosition(id);if(pos){const dx=pos[0]-bp[0],dz=pos[2]-bp[2],dist=Math.sqrt(dx*dx+dz*dz)||1;api.applyImpulse(id,(dx/dist)*18,10,(dz/dist)*18);}}}}}for(let x=c1[0];x<c2[0];x++)for(let y=c1[1];y<c2[1];y++)for(let z=c1[2];z<c2[2];z++){const b=api.getBlock(x,y,z);if(b!=="Obsidian"&&b!=="Code Block"&&b!=="Bedrock"&&b!=="Invisible Solid")api.setBlock(x,y,z,"Air");}}
+function onPlayerChangeBlock(pid,x,y,z,nb){if(nb===EXPLOSIVE_BLOCK_2){if(VALID_ANCHORS_CRYSTAL.includes(api.getBlock(x,y-1,z)))handleExplosion(pid,[x,y,z],true);else api.setBlock(x,y,z,"Air");}else if(nb===EXPLOSIVE_BLOCK_1){const ns=[[x+1,y,z],[x-1,y,z],[x,y+1,z],[x,y-1,z],[x,y,z+1],[x,y,z-1]];if(ns.some(n=>api.getBlock(n[0],n[1],n[2])===EXPLOSIVE_BLOCK_1))handleExplosion(pid,[x,y,z],false);}}
+function onPlayerJoin(id){api.sendTopRightHelper(id,"bolt","Welcome to Crystal PvP!",{color:"aqua",duration:8,fontSize:"18px"});api.setPosition(id,[-3.48,-5.00,-0.49]);api.clearInventory(id);api.setClientOption(id,"canCraft",false);const sl=sAPI(api.getMoonstoneChestItemSlot,id,0);if(!sl)setStats(id,{kills:0,deaths:0,killstreak:0});api.setClientOption(id,"speedMultiplier",0.9);api.setClientOption(id,"jumpAmount",8);api.applyEffect(id,"Haste",null,{inbuiltLevel:2});Sidebar.update(id);updateLeaderboard();}
+function onUpdate(){api.getPlayerIds().forEach(id=>{if(api.isAlive(id)&&!(api.getEffects(id)||[]).includes("Haste"))api.applyEffect(id,"Haste",null,{inbuiltLevel:2});});}
+
+clearing=false;clearing2=false;
+let a1=878,b1=134,c1=-998,a2=999,b2=0,c2=-875;
+let minA=Math.min(a1,a2),maxA=Math.max(a1,a2),minB=Math.min(b1,b2),maxB=Math.max(b1,b2),minC=Math.min(c1,c2),maxC=Math.max(c1,c2);
+let curA,curB,curC,d1=878,e1=157,f1=-996,d2=999,e2=135,f2=-875;
+let minD=Math.min(d1,d2),maxD=Math.max(d1,d2),minE=Math.min(e1,e2),maxE=Math.max(e1,e2),minF=Math.min(f1,f2),maxF=Math.max(f1,f2);
+let curD,curE,curF,resetTimer=24000;
+
+tick=(dt)=>{
+  if(clearing){let b=10;while(b--&&clearing){api.setBlock(curA,curB,curC,"Stone");curC++;if(curC>maxC){curC=minC;curB++;if(curB>maxB){curB=minB;curA++;if(curA>maxA){clearing=false;api.broadcastMessage("Arena 1 reset!",{color:"green"});}}}}}
+  if(clearing2){let b=50;while(b--&&clearing2){api.setBlock(curD,curE,curF,"Air");curF++;if(curF>maxF){curF=minF;curE++;if(curE>maxE){curE=minE;curD++;if(curD>maxD){clearing2=false;api.broadcastMessage("Arena 2 cleared!",{color:"yellow"});}}}}}
+  resetTimer--;
+  if(resetTimer<=0){clearing=true;curA=minA;curB=minB;curC=minC;clearing2=true;curD=minD;curE=minE;curF=minF;resetTimer=24000;api.broadcastMessage("Arenas automatically resetting...",{color:"red"});}
+};</pre></div></div>
+</div></div>
+
+<!-- ═══════════ CRYSTAL CODE BLOCK ═══════════ -->
+<div id="page-crystal-block" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#128230;</span>
+    <div class="page-title">// CRYSTAL PVP CODE BLOCK</div>
+    <div class="page-sub">INVENTORY SETUP &#8226; ARMOR &#8226; WEAPONS &#8226; TELEPORT</div>
+    <div class="page-desc">Sets up the full player kit: Diamond sword with knockback, obsidian, end crystals, anchors, gaples, totems, full armor with Protection III, and random arena teleport.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">CODE BLOCK</span><button class="copy-btn" id="b3" onclick="copyIt('p3','b3')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p3">id = myId;
+api.clearInventory(id);
+
+api.setItemSlot(id, 0, "Diamond Sword", 1, { customAttributes: { enchantments: { "Horizontal Knockback": 1, "Vertical Knockback": 2 }, enchantmentTier: "Tier 1" } });
+api.setItemSlot(id, 1, "Obsidian", 999, { customAttributes: { enchantmentTier: "Tier 1" } });
+api.setItemSlot(id, 2, "Bouncy Bomb Block", 999, { customDisplayName: "End Crystal", customDescription: "Try Placing it on obsidian and breaking it.", customAttributes: { enchantmentTier: "Tier 1" } });
+api.setItemSlot(id, 3, "Cobweb", 999, { customAttributes: { enchantmentTier: "Tier 1" } });
+api.setItemSlot(id, 4, "Moonstone Orb", 999, { customAttributes: { enchantmentTier: "Tier 1" } });
+api.setItemSlot(id, 5, "Apple", 999, { customDisplayName: "Gaple", customAttributes: { enchantments: { "Protection": 5 }, enchantmentTier: "Tier 5" } });
+api.setItemSlot(id, 6, "Golden Decoration", 999, { customDisplayName: "Anchors", customAttributes: { enchantmentTier: "Tier 1" } });
+api.setItemSlot(id, 7, "Stick", 1, { customAttributes: { enchantments: { "Vertical Knockback": 3 }, enchantmentTier: "Tier 4" } });
+api.setItemSlot(id, 8, "Iron Bow", 1, { customAttributes: { enchantmentTier: "Tier 1" } });
+api.setItemSlot(id, 9, "Moonstone Pickaxe", 1, { customAttributes: { enchantmentTier: "Tier 1" } });
+api.setItemSlot(id, 10, "Arrow of Knockback", 999, { customAttributes: { enchantmentTier: "Tier 1" } });
+
+api.giveItem(id, "Yellow Wood Gauntlets", 33, { customDisplayName: "totem", customAttributes: { enchantments: { "Protection": 3 }, enchantmentTier: "Tier 3" } });
+
+let prot = { enchantments: { "Protection": 3 }, enchantmentTier: "Tier 3" };
+api.setItemSlot(id, 46, "Diamond Helmet", 1, { customAttributes: prot });
+api.setItemSlot(id, 47, "Diamond Chestplate", 1, { customAttributes: prot });
+api.setItemSlot(id, 48, "Yellow Wood Gauntlets", 1, { customAttributes: prot });
+api.setItemSlot(id, 49, "Diamond Leggings", 1, { customAttributes: { enchantments: { "Protection": 3, "Knockback Resist": 1 }, enchantmentTier: "Tier 3" } });
+api.setItemSlot(id, 50, "Diamond Boots", 1, { customAttributes: { enchantments: { "Protection": 3 }, enchantmentTier: "Tier 3" } });
+
+api.setWalkThroughType(id, "Bouncy Bomb Block");
+
+let x = Math.floor(Math.random() * (970 - 880 + 1)) + 880;
+let z = Math.floor(Math.random() * (-900 - (-980) + 1)) + (-980);
+api.setPosition(id, x, 151.5, z);
+api.sendMessage(id, "experience the best crystal-pvp.", { color: "gold" });</pre></div></div>
+</div></div>
+
+<!-- ═══════════ GOJO WORLD ═══════════ -->
+<div id="page-gojo-world" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#128065;&#65039;</span>
+    <div class="page-title">// GOJO SATORU WORLD CODE</div>
+    <div class="page-sub">BLUE &#8226; RED &#8226; PURPLE &#8226; INFINITE VOID &#8226; DOMAIN EXPANSION</div>
+    <div class="page-desc">Full Jujutsu Kaisen cursed technique system. Blue attract, Red repel, Purple Hollow Technique 1250 dmg, and Infinite Void Domain Expansion that blinds and freezes enemies for 10 seconds.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b4" onclick="copyIt('p4','b4')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p4">isGojo = {};
+lastUsed = {};
+activeDomains = [];
+
+onPlayerJoin = (playerId) => { isGojo[playerId] = false; };
+
+function tick() {
+  const now = Date.now();
+  for (let i = activeDomains.length - 1; i >= 0; i--) {
+    let d = activeDomains[i];
+    if (now >= d.endTime) {
+      if (api.playerIsInGame(d.casterId)) { api.setPlayerOpacity(d.casterId, 1); api.playSound(d.casterId, "glassBreak", 1, 1); }
+      d.victimIds.forEach(vId => { if (api.playerIsInGame(vId)) { api.setClientOption(vId, "cameraTint", [0,0,0,0]); api.setClientOption(vId, "speedMultiplier", 1); } });
+      activeDomains.splice(i, 1);
+    }
+  }
+}
+
+function spawnMist(tx, ty, tz, pColor, mistSize, emitCount) {
+  api.playParticleEffect({
+    texture: "glint",
+    pos1: [tx-(mistSize/2), ty-1, tz-(mistSize/2)], pos2: [tx+(mistSize/2), ty+mistSize, tz+(mistSize/2)],
+    dir1: [-1,-1,-1], dir2: [1,1,1], minEmitPower: 0, maxEmitPower: 0.1,
+    minSize: 8, maxSize: 15, minLifeTime: 4, maxLifeTime: 6, manualEmitCount: emitCount,
+    gravity: [0,0,0], blendMode: 1, hideDist: 2000,
+    colorGradients: [{ timeFraction: 0, minColor: pColor, maxColor: [255,255,255,1] }, { timeFraction: 1, minColor: [pColor[0],pColor[1],pColor[2],0], maxColor: [255,255,255,0] }],
+    velocityGradients: [{ timeFraction: 0, factor: 1, factor2: 1 }]
+  });
+}
+
+onPlayerAttemptAltAction = (playerId, x, y, z, block) => {
+  if (!isGojo[playerId]) return;
+  const held = api.getHeldItem(playerId);
+  if (!held || !held.attributes || !held.attributes.customDisplayName) return;
+  const power = held.attributes.customDisplayName;
+  const face = api.getPlayerFacingInfo(playerId);
+  const now = Date.now();
+  api.setItemSlot(playerId, api.getSelectedInventorySlotI(playerId), held.name, 1, held.attributes);
+  if (!lastUsed[playerId]) lastUsed[playerId] = {};
+  let cd = (power === "Infinite Void") ? 30000 : 4000;
+  if (now - (lastUsed[playerId][power] || 0) < cd) { api.sendMessage(playerId, "Technique on cooldown...", { color: "red" }); return "preventAction"; }
+  const ray = api.raycastForBlock(face.camPos, [face.dir[0]*100, face.dir[1]*100, face.dir[2]*100]);
+  let [tx, ty, tz] = ray ? ray.position : [face.camPos[0]+face.dir[0]*50, face.camPos[1]+face.dir[1]*50, face.camPos[2]+face.dir[2]*50];
+  lastUsed[playerId][power] = now;
+
+  if (power === "Blue") {
+    spawnMist(tx, ty, tz, [0,80,255,1], 10, 100);
+    const targets = api.getEntitiesInRect([tx-12,ty-5,tz-12],[tx+12,ty+10,tz+12]);
+    for (let t of targets) if (t !== playerId) { const pos=api.getPosition(t); if(pos) api.applyImpulse(t,(tx-pos[0])*5,8,(tz-pos[2])*5); }
+  }
+  if (power === "Red") {
+    spawnMist(tx, ty, tz, [255,0,0,1], 10, 100);
+    const targets = api.getEntitiesInRect([tx-12,ty-5,tz-12],[tx+12,ty+10,tz+12]);
+    for (let t of targets) if (t !== playerId) { const pos=api.getPosition(t); if(pos) api.applyImpulse(t,(pos[0]-tx)*15,10,(pos[2]-tz)*15); }
+  }
+  if (power === "Purple") {
+    api.broadcastMessage("Hollow Purple!", { color: "purple" });
+    spawnMist(tx, ty, tz, [160,0,255,1], 20, 300);
+    const targets = api.getEntitiesInRect([tx-20,ty-10,tz-20],[tx+20,ty+20,tz+20]);
+    for (let t of targets) if (t !== playerId) api.applyHealthChange(t, -1250);
+  }
+  if (power === "Infinite Void") {
+    api.broadcastMessage("Domain Expansion: Infinite Void", { color: "purple" });
+    spawnMist(tx, ty, tz, [0,0,0,1], 35, 600);
+    api.setPlayerOpacity(playerId, 0);
+    const targets = api.getEntitiesInRect([tx-15,ty-10,tz-15],[tx+15,ty+15,tz+15]);
+    let victims = [];
+    for (let t of targets) if (t !== playerId) { api.setClientOption(t,"cameraTint",[0,0,0,0.98]); api.setClientOption(t,"speedMultiplier",0); victims.push(t); }
+    activeDomains.push({ casterId: playerId, victimIds: victims, endTime: now + 10000 });
+  }
+  return "preventAction";
+};
+
+onPlayerChangeBlock = (id) => { if (isGojo[id]) return "preventChange"; };
+onPlayerDropItem = (id) => { if (isGojo[id]) return "preventDrop"; };</pre></div></div>
+</div></div>
+
+<!-- ═══════════ GOJO CODE BLOCK ═══════════ -->
+<div id="page-gojo-block" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#10024;</span>
+    <div class="page-title">// GOJO SATORU CODE BLOCK</div>
+    <div class="page-sub">ABILITY ITEMS &#8226; SPEED BOOST &#8226; CAMERA TINT</div>
+    <div class="page-desc">Activates Gojo mode, gives all 4 ceramic ability items (Blue, Red, Purple, Infinite Void), applies speed multiplier and a subtle blue camera tint.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">CODE BLOCK</span><button class="copy-btn" id="b5" onclick="copyIt('p5','b5')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p5">isGojo[myId] = true;
+api.setClientOption(myId, "invincible", false);
+api.setClientOption(myId, "speedMultiplier", 1.5);
+api.setClientOption(myId, "cameraTint", [0, 0.1, 0.3, 0.1]);
+
+api.giveItem(myId, "Blue Ceramic", 1, { customDisplayName: "Blue", customDescription: "Cursed Technique Amplification: Blue" });
+api.giveItem(myId, "Red Ceramic", 1, { customDisplayName: "Red", customDescription: "Cursed Technique Reversal: Red" });
+api.giveItem(myId, "Purple Ceramic", 1, { customDisplayName: "Purple", customDescription: "Hollow Technique: Purple" });
+api.giveItem(myId, "White Ceramic", 1, { customDisplayName: "Infinite Void", customDescription: "Domain Expansion: Infinite Void" });
+
+api.sendMessage(myId, "You have obtained the reversed cursed technique of the honoured one, but you are mortal.", { color: "aqua" });</pre></div></div>
+</div></div>
+
+<!-- ═══════════ BOT PAGE ═══════════ -->
+<div id="page-bot" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#129302;</span>
+    <div class="page-title">// THEOBALD'S PVP BOT</div>
+    <div class="page-sub">AI NPC &#8226; STRAFING &#8226; CRIT SYNC &#8226; !SPAWN COMMAND</div>
+    <div class="page-desc">A smart AI NPC that players spawn with !spawn in chat. Features deliberate jumping, smooth strafing, crit sync, aim distraction and fumbling, and 500 HP.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b6" onclick="copyIt('p6','b6')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p6">api.broadcastMessage("theobaldthebot AI Loaded!", { color: "yellow", fontWeight: "bold" });
+api.broadcastMessage("Type !spawn to fight him.", { color: "white" });
+
+theobaldBrain = {};
+
+onPlayerChat = (pId, msg) => {
+  if (msg === "!spawn") {
+    var pos = api.getPosition(pId), facing = api.getPlayerFacingInfo(pId);
+    if (!pos || !facing) return false;
+    var k = api.attemptSpawnMob("NPC", pos[0]+(facing.dir[0]*4), pos[1], pos[2]+(facing.dir[2]*4));
+    if (k) {
+      api.setMobSetting(k, "name", "theobaldthebot");
+      api.setMobSetting(k, "baseRunningSpeed", 5.25);
+      api.setMobSetting(k, "heldItemName", "Diamond Sword");
+      api.setMobSetting(k, "attackItemName", "Diamond Sword");
+      api.setMobSetting(k, "maxHealth", 500); api.setHealth(k, 500);
+      api.setMobSetting(k, "attackRadius", 3.0); api.setMobSetting(k, "attackInterval", 500);
+      api.setMobSetting(k, "hostilityRadius", 40); api.setMobSetting(k, "chaseRadius", 10000);
+      theobaldBrain[k] = { nextJump:0,strafeDir:1,nextStrafeChange:0,isDistracted:false,distractEnd:0,currentHeading:0 };
+      api.broadcastMessage("theobaldthebot joined.", { color: "white" });
+    }
+    return false;
+  }
+  return true;
+};
+
+onMobDamagingPlayer = (mId, pId) => {
+  if (api.getMobSetting(mId,"name")==="theobaldthebot") { var brain=theobaldBrain[mId]; if(brain&&brain.isDistracted)return"preventDamage"; }
+};
+
+tick = (ms) => {
+  var now=Date.now(), mobs=api.getMobIds(), players=api.getPlayerIds();
+  for (var i=0;i<mobs.length;i++) {
+    var mId=mobs[i];
+    if (api.getMobSetting(mId,"name")==="theobaldthebot") {
+      if(!theobaldBrain[mId])theobaldBrain[mId]={nextJump:0,strafeDir:1,nextStrafeChange:0,isDistracted:false,distractEnd:0,currentHeading:0};
+      var brain=theobaldBrain[mId],mPos=api.getPosition(mId),mVel=api.getVelocity(mId);
+      for (var j=0;j<players.length;j++) {
+        var pPos=api.getPosition(players[j]); if(!pPos)continue;
+        var dx=pPos[0]-mPos[0],dz=pPos[2]-mPos[2],dist=Math.sqrt(dx*dx+dz*dz),targetAngle=Math.atan2(dx,dz);
+        if(brain.isDistracted){api.setEntityHeading(mId,brain.distractAngle);if(now>brain.distractEnd)brain.isDistracted=false;}
+        else{api.setEntityHeading(mId,targetAngle);if(dist<4&&Math.random()>0.97){brain.isDistracted=true;brain.distractEnd=now+800+(Math.random()*1000);brain.distractAngle=targetAngle+(Math.random()>0.5?1.2:-1.2);}}
+        if(dist<20){
+          if(mVel[1]<-0.1&&dist<4)api.setMobSetting(mId,"attackInterval",250);else api.setMobSetting(mId,"attackInterval",500);
+          if(Math.abs(mVel[1])<0.001&&now>brain.nextJump){if(dist>4&&dist<15){api.applyImpulse(mId,mVel[0]*0.4,7.4,mVel[2]*0.4);brain.nextJump=now+900;}else if(dist<=4&&Math.random()>0.8){api.applyImpulse(mId,0,7.0,0);brain.nextJump=now+3000;}}
+          if(now>brain.nextStrafeChange){brain.strafeDir*=-1;brain.nextStrafeChange=now+700+(Math.random()*1000);}
+          if(dist>1.5){var sX=((pPos[2]-mPos[2])/dist)*brain.strafeDir*0.22,sZ=(-(pPos[0]-mPos[0])/dist)*brain.strafeDir*0.22;api.applyImpulse(mId,sX,0,sZ);}
+        }
+      }
+    }
+  }
+};
+onMobDespawned = (mId) => { delete theobaldBrain[mId]; };</pre></div></div>
+</div></div>
+
+<!-- ═══════════ REWARD ═══════════ -->
+<div id="page-reward" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#129747;</span>
+    <div class="page-title">// REWARD WORLD CODE</div>
+    <div class="page-sub">KILL REWARD &#8226; GOLD COIN &#8226; ON PLAYER KILLED</div>
+    <div class="page-desc">Gives 5 Gold Coins to any player who kills another player, with a formatted gold message notification on kill.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">REWARD CODE</span><button class="copy-btn" id="b7" onclick="copyIt('p7','b7')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p7">onPlayerKilledOtherPlayer = (killerId, victimId) => {
+  if (!killerId || killerId === victimId) return;
+  api.giveItem(killerId, "Gold Coin", 5);
+  api.sendMessage(killerId, [{ str: "You received a Gold Coin from killing a player.", style: { color: "gold", fontWeight: "bold" } }]);
+};</pre></div></div>
+</div></div>
+
+<!-- ═══════════ SNOWMAN SKIN ═══════════ -->
+<div id="page-snowman" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#9924;</span>
+    <div class="page-title">// SNOWMAN SKIN CODE</div>
+    <div class="page-sub">SKIN &#8226; MESH NODES &#8226; CODE BLOCK</div>
+    <div class="page-desc">Transforms your player into a snowman with a carved pumpkin head, snow body, dangling rope arms and coal buttons. Apply it via a Code Block.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">CODE BLOCK</span><button class="copy-btn" id="b8" onclick="copyIt('p8','b8')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p8">api.scalePlayerMeshNodes(myId, {
+  "TorsoNode":    [.5, .5, .5],
+  "HeadMesh":     [2,  2,  2],
+  "LegRightMesh": [.5, .5, .5],
+  "LegLeftMesh":  [.5, .5, .5]
+})
+
+// Carved Pumpkin head
+api.updateEntityNodeMeshAttachment(myId, "HeadMesh", "BloxdBlock",
+  { blockName: "Carved Pumpkin", size: 0.6, meshOffset: [0, 0, 0] },
+  [0, 0.25, 0], [3.14, 0, 0])
+
+// Snow body
+api.updateEntityNodeMeshAttachment(myId, "TorsoNode", "BloxdBlock",
+  { blockName: "Snow", size: 0.9, meshOffset: [0, 0, 0] },
+  [0, 0.2, 0], [0, 0, 0])
+
+// Snow legs
+api.updateEntityNodeMeshAttachment(myId, "LegRightMesh", "BloxdBlock",
+  { blockName: "Snow", size: 1.1, meshOffset: [0, 0, 0] },
+  [0.22, -0.8, 0], [0, 0, 0])
+
+// Coal button
+api.updateEntityNodeMeshAttachment(myId, "LegLeftMesh", "BloxdBlock",
+  { blockName: "Block of Coal", size: 0.1, meshOffset: [0, 0, 0] },
+  [-0.2, 0.4, 0.45], [0, 0, 0])
+
+// Right arm (rope)
+api.updateEntityNodeMeshAttachment(myId, "ArmRightMesh", "BloxdBlock",
+  { blockName: "Dangling Rope", size: 0.5, meshOffset: [0, 0, 0] },
+  [0, -0.5, 0], [0, 0, 2])
+
+// Left arm (rope)
+api.updateEntityNodeMeshAttachment(myId, "ArmLeftMesh", "BloxdBlock",
+  { blockName: "Dangling Rope", size: 0.5, meshOffset: [0, 0, 0] },
+  [0, -0.5, 0], [0, 0, -2])</pre></div></div>
+</div></div>
+
+<!-- ═══════════ CPS COUNTER ═══════════ -->
+<div id="page-cps" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#128290;</span>
+    <div class="page-title">// CPS COUNTER CODE</div>
+    <div class="page-sub">CLICKS PER SECOND &#8226; REAL TIME &#8226; HUD DISPLAY</div>
+    <div class="page-desc">Tracks each player's clicks per second in real time and displays the CPS count on screen for every player using middleTextLower.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b9" onclick="copyIt('p9','b9')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p9">const clickTimestamps = {};
+const cpsData = {};
+
+onPlayerClick = (id) => {
+  const now = Date.now();
+  if (!clickTimestamps[id]) clickTimestamps[id] = [];
+  clickTimestamps[id].push(now);
+};
+
+tick = () => {
+  const now = Date.now();
+  const cutoff = now - 1000;
+  const players = api.getPlayerIds();
+
+  for (const id of players) {
+    if (!clickTimestamps[id]) clickTimestamps[id] = [];
+    const timestamps = clickTimestamps[id];
+    while (timestamps.length > 0 && timestamps[0] < cutoff) {
+      timestamps.shift();
+    }
+    cpsData[id] = timestamps.length;
+  }
+
+  for (const id of players) {
+    api.setClientOption(id, "middleTextLower", [
+      { str: "CPS: ", style: { color: "#ffffff", fontWeight: "bold", fontSize: "12px" } },
+      { str: cpsData[id] + ".0\n", style: { fontWeight: "bold", color: "#ffff00", fontSize: "12px" } },
+    ]);
+  }
+};</pre></div></div>
+</div></div>
+
+<!-- ═══════════ SNOWFALL ═══════════ -->
+<div id="page-snowfall" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#10052;</span>
+    <div class="page-title">// SNOWFALL CODE</div>
+    <div class="page-sub">PARTICLE EFFECT &#8226; CODE BLOCK &#8226; WINTER THEME</div>
+    <div class="page-desc">Creates a large-scale particle snowfall effect around a position. 20,000 particles with realistic gravity and white color gradients. Great for winter-themed worlds.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">CODE BLOCK</span><button class="copy-btn" id="b10" onclick="copyIt('p10','b10')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p10">let [x, y, z] = thisPos;
+y += 1;
+
+api.playParticleEffect({
+  dir1: [1, 1, 1],
+  dir2: [-1, -1, -1],
+  pos1: [x - 100, y - 50, z - 100],
+  pos2: [x + 100, y + 150, z + 100],
+  texture: "critical_hit",
+  minLifeTime: 10,
+  maxLifeTime: 20,
+  minEmitPower: 2,
+  maxEmitPower: 2,
+  minSize: 0.25,
+  maxSize: 0.35,
+  manualEmitCount: 20000,
+  gravity: [0, -1.7, 0],
+  colorGradients: [
+    {
+      timeFraction: 0,
+      minColor: [255, 255, 255, 1],
+      maxColor: [230, 230, 230, 1],
+    },
+  ],
+  velocityGradients: [
+    {
+      timeFraction: 0,
+      factor: 1,
+      factor2: 1,
+    },
+  ],
+  blendMode: 1,
+})</pre></div></div>
+</div></div>
+
+<!-- ═══════════ FPS BOOSTER ═══════════ -->
+<div id="page-fps" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#9881;&#65039;</span>
+    <div class="page-title">// FPS BOOSTER CODE</div>
+    <div class="page-sub">PERFORMANCE &#8226; REDUCE VISUAL LOAD &#8226; ON PLAYER JOIN</div>
+    <div class="page-desc">Improves FPS by reducing visual load on each client: limits visible players, hides UI clutter, simplifies skybox, disables background music, and reduces camera zoom distance.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b11" onclick="copyIt('p11','b11')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p11">onPlayerJoin = (playerId) => {
+  // Hide far players to reduce render load
+  api.setClientOption(playerId, "numClosestPlayersVisible", 2);
+
+  // Hide unnecessary UI elements
+  api.setClientOptions(playerId, {
+    showKillfeed: false,
+    showProgressBar: false,
+    showBasicMovementControls: false,
+    canSeeNametagsThroughWalls: false,
+  });
+
+  // Simplify skybox to default (avoid skybox rendering FPS drops)
+  api.setClientOption(playerId, "skyBox", "default");
+
+  // Disable background music for performance
+  api.setClientOption(playerId, "music", null);
+
+  // Reduce camera distance (less world rendered)
+  api.setClientOptions(playerId, {
+    zoomOutDistance: 2,
+    maxPlayerZoom: 2,
+  });
+
+  // Lower name tag detail
+  api.setEveryoneSettingForPlayer(playerId, "nameTagInfo", null);
+
+  // Feedback message
+  api.sendMessage(playerId, "FPS Helper: Performance mode enabled", { color: "lime" });
+};</pre></div></div>
+</div></div>
+
+<!-- ═══════════ MACE CODE ═══════════ -->
+<div id="page-mace" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#128296;</span>
+    <div class="page-title">// MACE CODE</div>
+    <div class="page-sub">!MACE COMMAND &#8226; SMASH ATTACK &#8226; WIND BURST PARTICLES</div>
+    <div class="page-desc">Type !mace in chat to receive a Moonstone Mace. Jump and smash from above for bonus damage. On hit, launches you upward and creates a wind burst particle ring effect.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b12" onclick="copyIt('p12','b12')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p12">let maceUsers = {};
+let fallStartY = {};
+let tickCounter = 0;
+
+onPlayerChat = (playerId, message) => {
+  if (message == "!mace") {
+    api.clearInventory(playerId);
+    api.giveItem(playerId, "Moonstone Mace", 1, {
+      customDisplayName: "Moonstone Mace",
+      customDescription: "Smash from above! +5 dmg every 5 blocks! Wind Burst on hit!",
+      customAttributes: { isMace: true }
+    });
+    maceUsers[playerId] = true;
+    api.sendMessage(playerId, "MOONSTONE MACE! Jump and smash!", { color: "gold" });
+    return false;
+  }
+};
+
+onPlayerJump = (playerId) => {
+  if (maceUsers[playerId]) {
+    let pos = api.getPosition(playerId);
+    fallStartY[playerId] = pos[1];
+  }
+};
+
+tick = () => {
+  tickCounter++;
+  if (tickCounter % 10 != 0) return;
+  for (let playerId in maceUsers) {
+    let pos = api.getPosition(playerId);
+    if (!pos) continue;
+    let below = api.getBlock(Math.floor(pos[0]), Math.floor(pos[1]) - 1, Math.floor(pos[2]));
+    if (below == "Air" && !fallStartY[playerId]) fallStartY[playerId] = pos[1];
+  }
+};
+
+onPlayerDamagingOtherPlayer = (attacker, victim, damage) => {
+  let held = api.getHeldItem(attacker);
+  if (held && held.name == "Moonstone Mace" && maceUsers[attacker]) {
+    api.setVelocity(attacker, 0, 12, 0);
+    let pos = api.getPosition(attacker);
+    for (let angle = 0; angle < 360; angle += 30) {
+      let rad = angle * Math.PI / 180;
+      let x = pos[0] + Math.cos(rad) * 3;
+      let z = pos[2] + Math.sin(rad) * 3;
+      api.playParticleEffect({ texture:"square_particle",minLifeTime:0.2,maxLifeTime:0.4,minEmitPower:3,maxEmitPower:6,minSize:0.1,maxSize:0.2,gravity:[0,0.5,0],velocityGradients:[{timeFraction:0,factor:1,factor2:1}],colorGradients:[{timeFraction:0,minColor:[160,120,50,1],maxColor:[200,160,80,1]}],blendMode:1,dir1:[-0.1,0.1,-0.1],dir2:[0.1,0.3,0.1],pos1:[x-0.1,pos[1]+0.2,z-0.1],pos2:[x+0.1,pos[1]+0.4,z+0.1],manualEmitCount:1,hideDist:100 });
+    }
+    api.sendMessage(attacker, "WIND BURST!", { color: "gold" });
+  }
+};
+
+onPlayerDamagingMob = (playerId, mobId, damage) => {
+  let held = api.getHeldItem(playerId);
+  if (held && held.name == "Moonstone Mace" && maceUsers[playerId]) {
+    api.setVelocity(playerId, 0, 12, 0);
+    api.sendMessage(playerId, "WIND BURST!", { color: "gold" });
+  }
+};
+
+onPlayerAttack = (playerId) => {
+  let held = api.getHeldItem(playerId);
+  if (held && held.name == "Moonstone Mace" && maceUsers[playerId]) {
+    let pos = api.getPosition(playerId);
+    let fallDistance = fallStartY[playerId] ? fallStartY[playerId] - pos[1] : 0;
+    if (fallDistance >= 3) {
+      let bonusDamage = Math.floor(fallDistance / 5) * 5;
+      let totalBonus = 4 + bonusDamage;
+      api.sendMessage(playerId, "SMASH! Fall: " + Math.floor(fallDistance) + " blocks | Bonus: +" + totalBonus + " damage", { color: "yellow" });
+      delete fallStartY[playerId];
+    }
+  }
+};</pre></div></div>
+</div></div>
+
+<!-- ═══════════ MACE AXE ═══════════ -->
+<div id="page-mace-axe" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#128481;&#65039;</span>
+    <div class="page-title">// MACE CODE MOONSTONE AXE</div>
+    <div class="page-sub">MOONSTONE AXE &#8226; SUPER JUMP &#8226; SMASH ATTACK &#8226; SLOWNESS STUN</div>
+    <div class="page-desc">Converts the Moonstone Axe into a mace weapon. Jumping while holding it launches you into the air. Smashing down on an enemy deals 40 damage with a slowness stun effect.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b13" onclick="copyIt('p13','b13')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p13">/* === MOONSTONE AXE TO MACE SYSTEM === */
+fallingPlayers = {};
+
+onPlayerJump = (pid) => {
+  let item = api.getHeldItem(pid);
+  if (item && item.name === "Moonstone Axe") {
+    // Super jump when holding Moonstone Axe
+    api.setVelocity(pid, 0, 19, 0);
+    fallingPlayers[pid] = true;
+  }
+};
+
+onPlayerDamagingOtherPlayer = (attackerId, victimId, damage, weapon) => {
+  if (weapon === "Moonstone Axe") {
+    let extraDamage = 20;
+
+    if (fallingPlayers[attackerId]) {
+      // SMASH attack from above
+      extraDamage = 40;
+      api.applyImpulse(victimId, 0, 15, 0);
+
+      // Critical hit particles
+      let [x, y, z] = api.getPosition(victimId);
+      api.playParticleEffect({
+        pos1: [x, y, z],
+        pos2: [x+1, y+1, z+1],
+        texture: "critical_hit",
+        manualEmitCount: 30
+      });
+    } else {
+      // Normal mace knockback
+      api.applyImpulse(victimId, 5, 8, 5);
+    }
+
+    // Apply bonus damage
+    api.applyHealthChange(victimId, -extraDamage);
+
+    // Slowness stun effect
+    api.applyEffect(victimId, "Slowness", 800, { inbuiltLevel: 3 });
+
+    // Play sound
+    api.playSound("cannonFire1", victimId);
+
+    // Reset falling
+    fallingPlayers[attackerId] = false;
+  }
+};
+
+tick = () => {
+  for (let pid of api.getPlayerIds()) {
+    let blocks = api.getBlockCoordinatesPlayerStandingOn(pid);
+    if (blocks.length > 0) {
+      fallingPlayers[pid] = false;
+    }
+  }
+};</pre></div></div>
+</div></div>
+
+<!-- ═══════════ STARTER KIT ═══════════ -->
+<div id="page-starterkit" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#127873;</span>
+    <div class="page-title">// STARTER KIT FOR A SMP</div>
+    <div class="page-sub">WOOD ARMOR &#8226; STONE TOOLS &#8226; STARTER MATERIALS</div>
+    <div class="page-desc">Gives a new player a complete starter kit: full wood armor set, stone sword, stone pickaxe, stone axe, stone shovel, and 16 wood. Perfect for SMP world beginners.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">CODE BLOCK</span><button class="copy-btn" id="b14" onclick="copyIt('p14','b14')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p14">/* === STARTER KIT === */
+
+// Armor
+api.addItemToInventory(myId, "Wood Helmet", 1);
+api.addItemToInventory(myId, "Wood Chestplate", 1);
+api.addItemToInventory(myId, "Wood Gauntlets", 1);
+api.addItemToInventory(myId, "Wood Leggings", 1);
+api.addItemToInventory(myId, "Wood Boots", 1);
+
+// Stone tools
+api.addItemToInventory(myId, "Stone Sword", 1);
+api.addItemToInventory(myId, "Stone Pickaxe", 1);
+api.addItemToInventory(myId, "Stone Axe", 1);
+api.addItemToInventory(myId, "Stone Shovel", 1);
+
+// Materials
+api.addItemToInventory(myId, "Wood", 16);
+
+// Confirmation message
+api.sendMessage(myId, "Received Starter Kit", { color: "green" });</pre></div></div>
+</div></div>
+
+<!-- ═══════════ DIFFERENT CLIMATES ═══════════ -->
+<div id="page-climates" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#127785;</span>
+    <div class="page-title">// DIFFERENT CLIMATES</div>
+    <div class="page-sub">WEATHER SYSTEM &#8226; ECONOMY &#8226; SHOP &#8226; DAY CYCLE &#8226; LEADERBOARD</div>
+    <div class="page-desc">Full dynamic weather system cycling between Clear, Rain, and Snow Storm with particle effects, fog, and skybox changes. Also includes a full economy system with a shop, !buy, !sell, !pay, !bal commands, and a leaderboard.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b15" onclick="copyIt('p15','b15')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p15">if (typeof skTime === 'undefined') skTime = {};
+if (typeof tickCounter === 'undefined') tickCounter = 0;
+if (typeof playtimeTracker === 'undefined') playtimeTracker = {};
+if (typeof worldTicks === 'undefined') worldTicks = 6;
+if (typeof weatherState === 'undefined') weatherState = 0;
+if (typeof weatherEndTime === 'undefined') weatherEndTime = 0;
+
+const DAY_LENGTH = 24000;
+const spawnPos1 = [-872, 102, -3];
+const spawnPos2 = [-656, -23, -230];
+
+const shopItems = {
+  "Grass Block":    { buy: 10,     sell: 5      },
+  "Dirt":           { buy: 5,      sell: 2      },
+  "Stone":          { buy: 15,     sell: 7      },
+  "Sand":           { buy: 10,     sell: 5      },
+  "Gravel":         { buy: 10,     sell: 5      },
+  "Snow":           { buy: 10,     sell: 5      },
+  "Obsidian":       { buy: 150,    sell: 75     },
+  "Coal Ore":       { buy: 40,     sell: 20     },
+  "Iron Ore":       { buy: 80,     sell: 40     },
+  "Gold Ore":       { buy: 150,    sell: 75     },
+  "Diamond Ore":    { buy: 400,    sell: 200    },
+  "Moonstone Ore":  { buy: 800,    sell: 400    },
+  "Maple Log":      { buy: 30,     sell: 15     },
+  "Pine Log":       { buy: 30,     sell: 15     },
+  "Apple":          { buy: 15,     sell: 7      },
+  "Iron Bar":       { buy: 59,     sell: 50     },
+  "Gold Bar":       { buy: 51,     sell: 50     },
+  "Diamond":        { buy: 51,     sell: 51     },
+  "Coal":           { buy: 11,     sell: 1      },
+  "Moonstone":      { buy: 100,    sell: 100    },
+  "Jade":           { buy: 150000, sell: 1000000, internalName: "Block of Emerald" },
+};
+
+getStats = (pid) => {
+  let item = api.getMoonstoneChestItemSlot(pid, 0);
+  if (!item || !item.attributes || !item.attributes.customAttributes) {
+    const defaultData = { money: 0, kills: 0, deaths: 0, playtime: 0, bounty: 0, power: 0 };
+    api.setMoonstoneChestItemSlot(pid, 0, "Gravel", 1, { customAttributes: defaultData });
+    return defaultData;
+  }
+  return item.attributes.customAttributes;
+};
+
+saveStats = (pid, data) => {
+  api.setMoonstoneChestItemSlot(pid, 0, "Gravel", 1, { customAttributes: data });
+  updateLeaderboard(pid);
+};
+
+initLeaderboard = (pid) => {
+  api.setClientOption(pid, "lobbyLeaderboardInfo", {
+    player: { displayName: "Player", sortPriority: 0 },
+    money:  { displayName: "Money",  sortPriority: 1 },
+    kills:  { displayName: "Kills",  sortPriority: 2 },
+    shards: { displayName: "Shards", sortPriority: 3 }
+  });
+};
+
+updateLeaderboard = (pid) => {
+  let s = getStats(pid);
+  let name = api.getEntityName(pid) || "Unknown";
+  let shr = api.getInventoryItemAmount(pid, "Diamond Ore");
+  api.setTargetedPlayerSettingForEveryone(pid, "lobbyLeaderboardValues", {
+    player: name, money: String(s.money), kills: s.kills, shards: shr
+  });
+};
+
+onPlayerJoin = (pid) => {
+  playtimeTracker[pid] = api.now();
+  api.playSound(pid, "harp_pling", 1, 1, { playerIdOrPos: pid });
+  api.setClientOption(pid, "maxAuraLevel", 999999);
+  initLeaderboard(pid);
+  updateLeaderboard(pid);
+};
+
+onPlayerLeave = (pid) => {
+  let s = getStats(pid);
+  s.playtime += (api.now() - (playtimeTracker[pid] || api.now()));
+  saveStats(pid, s);
+  delete playtimeTracker[pid];
+};
+
+onBlockStand = (playerId, x, y, z, blockName) => {
+  if (blockName === "Snow" || blockName === "Packed Snow") {
+    let pPos = api.getPosition(playerId);
+    if (pPos) api.playParticleEffect({
+      texture:"square_particle",minLifeTime:1,maxLifeTime:2,minEmitPower:5,maxEmitPower:10,
+      minSize:0.1,maxSize:0.2,gravity:[0,-2,0],velocityGradients:[{timeFraction:0,factor:1,factor2:1}],
+      colorGradients:[{timeFraction:0,minColor:[255,255,255,1],maxColor:[255,255,255,1]}],blendMode:1,
+      dir1:[1,-1,1],dir2:[-1,-1,-1],
+      pos1:[pPos[0]-5,pPos[1]+10,pPos[2]-5],pos2:[pPos[0]+5,pPos[1]+15,pPos[2]+5],
+      manualEmitCount:15,hideDist:50
+    });
+  }
+};
+
+onPlayerChat = (id, msg) => {
+  let s = getStats(id);
+  let args = msg.split(" ");
+  let cmd = args[0].toLowerCase();
+
+  if (cmd === "!help") {
+    api.sendMessage(id, "--- COMMANDS ---", { color: "gold", fontWeight: "bold" });
+    api.sendMessage(id, "!bal | !shop 1 4 | !buy amt item | !sell amt item | !pay amt player", { color: "white" });
+    return false;
+  }
+  if (cmd === "!bal") {
+    api.sendMessage(id, "Balance: $" + s.money, { color: "yellow" });
+    return false;
+  }
+  if (cmd === "!shop") {
+    let page = args[1];
+    if (page === "1") { api.sendMessage(id, "--- SHOP PAGE 1 (Blocks) ---", { color: "gold" }); api.sendMessage(id, "Grass($10), Dirt($5), Stone($15), Sand($10), Gravel($10), Snow($10), Obsidian($150)", { color: "white" }); }
+    else if (page === "2") { api.sendMessage(id, "--- SHOP PAGE 2 (Nature) ---", { color: "gold" }); api.sendMessage(id, "Maple Log($30), Pine Log($30), Apple($15)", { color: "white" }); }
+    else if (page === "3") { api.sendMessage(id, "--- SHOP PAGE 3 (Ores) ---", { color: "gold" }); api.sendMessage(id, "Coal Ore($40), Iron Ore($80), Gold Ore($150), Diamond Ore($400), Moonstone Ore($800)", { color: "white" }); }
+    else if (page === "4") { api.sendMessage(id, "--- SHOP PAGE 4 (Special) ---", { color: "gold" }); api.sendMessage(id, "Iron Bar($59), Gold Bar($51), Diamond($51), Moonstone($100), Jade($150K)", { color: "white" }); }
+    else { api.sendMessage(id, "Use !shop 1 (Blocks) !shop 2 (Nature) !shop 3 (Ores) !shop 4 (Special)", { color: "aqua" }); }
+    return false;
+  }
+  if (cmd === "!buy") {
+    let amt = parseInt(args[1]) || 1;
+    let itemName = args.slice(2).join(" ");
+    let data = shopItems[itemName];
+    if (data && s.money >= (data.buy * amt)) {
+      s.money -= (data.buy * amt);
+      api.giveItem(id, data.internalName || itemName, amt);
+      saveStats(id, s);
+      api.sendMessage(id, `Bought ${amt}x ${itemName}!`, { color: "lime" });
+    } else { api.sendMessage(id, "Error: Item not found or not enough cash!", { color: "red" }); }
+    return false;
+  }
+  if (cmd === "!sell") {
+    let amt = parseInt(args[1]) || 1;
+    let itemName = args.slice(2).join(" ");
+    let data = shopItems[itemName];
+    let hasAmt = api.getInventoryItemAmount(id, data?.internalName || itemName);
+    if (data && hasAmt >= amt) {
+      api.removeItemName(id, data.internalName || itemName, amt);
+      s.money += (data.sell * amt);
+      saveStats(id, s);
+      api.sendMessage(id, `Sold ${amt}x ${itemName} for $${data.sell * amt}!`, { color: "lime" });
+    } else { api.sendMessage(id, "Error: You do not have enough of that item.", { color: "red" }); }
+    return false;
+  }
+  if (cmd === "!pay") {
+    let amount = parseInt(args[1]);
+    let targetName = args[2];
+    let targetId = api.getPlayerId(targetName);
+    if (!isNaN(amount) && amount > 0 && targetId && s.money >= amount && id !== targetId) {
+      let tStats = getStats(targetId);
+      s.money -= amount; tStats.money += amount;
+      saveStats(id, s); saveStats(targetId, tStats);
+      api.sendMessage(id, `Sent $${amount} to ${targetName}.`, { color: "lime" });
+      api.sendMessage(targetId, `Received $${amount} from ${api.getEntityName(id)}.`, { color: "aqua" });
+    } else { api.sendMessage(id, "Error: Invalid payment details.", { color: "red" }); }
+    return false;
+  }
+  return true;
+};
+
+tick = () => {
+  const now = api.now();
+  worldTicks = (worldTicks + 1) % DAY_LENGTH;
+  tickCounter++;
+
+  if (now > weatherEndTime) {
+    if (weatherState === 0)      { weatherState = 1; weatherEndTime = now + 300000; }
+    else if (weatherState === 1) { weatherState = 2; weatherEndTime = now + 300000; }
+    else if (weatherState === 2) { weatherState = 3; weatherEndTime = now + 600000; }
+    else                         { weatherState = 0; weatherEndTime = now + 600000; }
+  }
+
+  if (tickCounter >= 20) {
+    tickCounter = 0;
+    let sunPos = Math.cos((worldTicks / DAY_LENGTH) * Math.PI * 2 + Math.PI);
+    let weatherStr = weatherState === 1 ? "RAINING" : (weatherState === 3 ? "SNOW STORM" : "CLEAR");
+
+    for (let id of api.getPlayerIds()) {
+      let s = getStats(id);
+      let shr = api.getInventoryItemAmount(id, "Diamond Ore");
+      let pPos = api.getPosition(id);
+
+      if (weatherState === 1) {
+        // Rain
+        api.setClientOptions(id, { skyBox: { type:"earth",turbidity:500,luminance:0.8,inclination:10 }, fogChunkDistanceOverride:0.2, fogColourOverride:"#57656e" });
+        if (pPos) api.playParticleEffect({ texture:"drift",minLifeTime:2,maxLifeTime:4,minEmitPower:0,maxEmitPower:0,minSize:0.4,maxSize:0.5,gravity:[0,-20,0],velocityGradients:[{timeFraction:0,factor:1,factor2:1}],colorGradients:[{timeFraction:0,minColor:[108,128,148,1],maxColor:[108,128,148,1]}],blendMode:1,dir1:[1,1,1],dir2:[-1,-1,-1],pos1:[pPos[0]-30,pPos[1]+20,pPos[2]-30],pos2:[pPos[0]+30,pPos[1]+40,pPos[2]+30],manualEmitCount:150,hideDist:100 });
+      } else if (weatherState === 3) {
+        // Snow Storm
+        api.setClientOptions(id, { skyBox: { type:"earth",turbidity:200,luminance:1.0,inclination:0 }, fogChunkDistanceOverride:0.1, fogColourOverride:"#ffffff" });
+        if (pPos) api.playParticleEffect({ texture:"square_particle",minLifeTime:4,maxLifeTime:6,minEmitPower:5,maxEmitPower:10,minSize:0.1,maxSize:0.2,gravity:[0,-2,0],velocityGradients:[{timeFraction:0,factor:1,factor2:1}],colorGradients:[{timeFraction:0,minColor:[255,255,255,1],maxColor:[255,255,255,1]}],blendMode:1,dir1:[1,-1,1],dir2:[-1,-1,-1],pos1:[pPos[0]-40,pPos[1]+30,pPos[2]-40],pos2:[pPos[0]+40,pPos[1]+50,pPos[2]+40],manualEmitCount:200,hideDist:100 });
+      } else {
+        // Clear
+        api.setClientOptions(id, { skyBox: { type:"earth",inclination:sunPos }, fogChunkDistanceOverride:null, fogColourOverride:null });
+      }
+
+      api.setClientOption(id, "RightInfoText", [
+        { str: "Put a name lobby in here!!\n", style: { fontSize:"20px",color:"orange" } },
+        { str: `Weather: ${weatherStr}\n`, style: { fontSize:"19px",color:"aqua" } },
+        { str: `Money: $${s.money}\n` },
+        { str: `Shards: ${shr}\n` },
+        { str: `Kills: ${s.kills}` }
+      ]);
+      updateLeaderboard(id);
+    }
+  }
+};</pre></div></div>
+</div></div>
+
+<!-- ═══════════ KILL AURA ═══════════ -->
+<div id="page-killaura" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#127895;</span>
+    <div class="page-title">// KILL AURA</div>
+    <div class="page-sub">AUTO DAMAGE &#8226; CONFIGURABLE REACH &#8226; ALLOWED PLAYERS</div>
+    <div class="page-desc">When an allowed player clicks, it auto-damages all nearby entities within the set reach radius. Add player names to the allowedPlayers list. Adjust reach and cps to configure the aura.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b16" onclick="copyIt('p16','b16')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p16">// Add the player names you want to have kill aura
+const allowedPlayers = ["Name"];
+
+const reach = 3;  // increase to expand the hit radius
+const cps = 10;   // controls knockback speed, does not change damage
+
+function onPlayerClick(p, alt) {
+  if (!alt) {
+    pos = api.getPosition(p);
+
+    let Pradius = [pos[0] + reach, pos[1] + reach, pos[2] + reach];
+    let Nradius = [pos[0] - reach, pos[1] - reach, pos[2] - reach];
+
+    let entities = api.getEntitiesInRect(Pradius, Nradius).splice(!0);
+
+    if (allowedPlayers.includes(api.getEntityName(p))) {
+      for (entity of entities) {
+        damage(p, entity);
+      }
+    }
+  }
+}
+
+function damage(id, hId) {
+  api.attemptApplyDamage({
+    eId: id,
+    hitEId: hId,
+    attemptedDmgAmt: 5,
+    withItem: "Dirt",
+    bodyPartHit: undefined,
+    attackDir: undefined,
+    showCritParticles: true,
+    reduceVerticalKbVelocity: true,
+    horizontalKbMultiplier: cps / 2,
+    verticalKbMultiplier: cps / 2,
+    broadcastEntityHurt: true,
+    attackCooldownSettings: null,
+    hittingSoundOverride: null,
+    ignoreOtherEntitySettingCanAttack: false,
+    isTrueDamage: true,
+    damagerDbId: null
+  });
+}</pre></div></div>
+</div></div>
+
+<!-- ═══════════ CART PVP CODE ═══════════ -->
+<div id="page-cartpvp" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#128668;</span>
+    <div class="page-title">// CART PVP CODE</div>
+    <div class="page-sub">MINECARTS &#8226; RAILS &#8226; POWERED RAILS &#8226; TNT MINECART &#8226; EXPLOSIONS</div>
+    <div class="page-desc">Full minecart system for Bloxd.io. Place Rail blocks to create tracks, Powered Rails to accelerate carts, and craft TNT Minecarts that explode on hit. Includes custom crafting recipes for all items.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b17" onclick="copyIt('p17','b17')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p17">var __initMobs__ = [], ticks = 0, minecarts = [];
+
+var customDrops = {
+  "Spawn Block (Gray)":   { customDisplayName: "Rail",         customDescription: "Place to let minecarts roll on it." },
+  "Spawn Block (Orange)": { customDisplayName: "Powered Rail", customDescription: "Place to speed minecarts up." }
+};
+
+var customCrafts = {
+  "Gray Quick Paintball Explosive Item": {
+    att: { customDisplayName: "TNT Minecart", customDescription: "Place on rails. Hit it to blow it up." },
+    amt: 1,
+    req: [{ name: "Moonstone Explosive", amt: 1 }, { name: "Iron Bar", amt: 5 }]
+  },
+  "Spawn Block (Gray)": {
+    att: { customDisplayName: "Rail", customDescription: "Place to let minecarts roll on it." },
+    amt: 16,
+    req: [{ name: "Stick", amt: 1 }, { name: "Iron Bar", amt: 6 }]
+  },
+  "Spawn Block (Orange)": {
+    att: { customDisplayName: "Powered Rail", customDescription: "Place to speed minecarts up." },
+    amt: 16,
+    req: [{ name: "Stick", amt: 1 }, { name: "Gold Bar", amt: 6 }]
+  }
+};
+
+function tick() {
+  ticks++;
+
+  // Init mob visuals (TNT Minecart appearance)
+  for (m of __initMobs__) {
+    api.updateEntityNodeMeshAttachment(m.id, "HeadMesh", "BloxdBlock", { blockName: "Moonstone Explosive", size: 0.6 });
+    api.updateEntityNodeMeshAttachment(m.id, "LegLeftMesh", "BloxdBlock", { blockName: "Block of Iron", size: 1 });
+    api.applyEffect(m.id, "Invisible", null, {});
+    if (m.time + 5 < ticks) __initMobs__ = __initMobs__.filter(t => t.id != m.id);
+  }
+
+  // Minecart movement logic
+  for (let t of minecarts) {
+    if (!api.getMobIds().includes(t.id)) continue;
+    let e = api.getPosition(t.id);
+    let [i, a, o] = e;
+    let n = api.getBlock(e[0], e[1] - 1, e[2]).split("|");
+    if (void 0 === n[2]) n[2] = "rot1";
+    let s = n[2].slice(3);
+
+    // Normal Rail
+    if ("Spawn Block (Gray)" == n[0]) {
+      let i = { x: 0, z: 0 };
+      if (1 == s) i.z = -1;
+      if (2 == s) i.x = -1;
+      if (3 == s) i.z = 1;
+      if (4 == s) i.x = 1;
+      if (1 == s || 3 == s) e[0] = Math.floor(e[0]) + 0.5;
+      if (2 == s || 4 == s) e[2] = Math.floor(e[2]) + 0.5;
+      api.setPosition(t.id, e[0], e[1], e[2]);
+      if (t.speed <= 0) continue;
+      if (t.lastRot != i) {
+        if (i.z != t.lastRot.z) i.x = 0;
+        else if (i.x != t.lastRot.x) i.z = 0;
+      }
+      api.applyImpulse(t.id, t.speed * i.x, 0, t.speed * i.z);
+      t.speed -= 0.1;
+      t.lastRot = i;
+    }
+
+    // Powered Rail
+    if ("Spawn Block (Orange)" == n[0]) {
+      let i = { x: 0, z: 0 };
+      if (1 == s) i.z = -1;
+      if (2 == s) i.x = -1;
+      if (3 == s) i.z = 1;
+      if (4 == s) i.x = 1;
+      if (1 == s || 3 == s) e[0] = Math.floor(e[0]) + 0.5;
+      if (2 == s || 4 == s) e[2] = Math.floor(e[2]) + 0.5;
+      api.setPosition(t.id, e[0], e[1], e[2]);
+      t.speed = 2;
+      if (t.lastRot != i) {
+        if (i.z != t.lastRot.z) i.x = 0;
+        else if (i.x != t.lastRot.x) i.z = 0;
+      }
+      api.applyImpulse(t.id, t.speed * i.x, 0, t.speed * i.z);
+      t.lastRot = i;
+    }
+  }
+}
+
+function onWorldSpawnMob(t) { api.despawnMob(t); }
+
+function onPlayerClick(t, e) {
+  if (e && "Gray Quick Paintball Explosive Item" == api.getHeldItem(t)?.name && api.getPlayerTargetInfo(t)?.position) {
+    var [i, a, o] = api.getPlayerTargetInfo(t)?.position;
+    if (null != i && api.getBlock([i, a, o]).includes("Spawn Block (")) {
+      let e = api.attemptSpawnMob("Draugr Zombie", i + 0.5, a + 1, o + 0.5, { spawnerId: t, name: "TNT Minecart", playSoundOnSpawn: false });
+      if (e) {
+        api.setMobSetting(e, "metaInfo", "tnt-minecart");
+        api.removeItemName(t, "Gray Quick Paintball Explosive Item", 1);
+      }
+    }
+  }
+}
+
+function onPlayerChangeBlock(t, e, i, a, o, n, s) {
+  if (Object.keys(customDrops).includes(s)) {
+    if (null != s) {
+      api.createItemDrop(e + 0.5, i + 0.5, a + 0.5, s, 1, false, customDrops[s]);
+      return "preventDrop";
+    }
+  }
+}
+
+function onPlayerJoin(t) {
+  for (const e of Object.keys(customCrafts)) {
+    const i = customCrafts[e];
+    let a = { requires: [], produces: undefined };
+    for (const t of i.req) a.requires.push({ items: [t.name], amt: t.amt });
+    a.produces = i.amt;
+    a.station = i.station;
+    api.editItemCraftingRecipes(t, e, [a]);
+  }
+}
+
+function onPlayerAttemptCraft(t, e) {
+  const i = customCrafts[e];
+  if (i) {
+    for (const e of i.req) api.removeItemName(t, e.name, e.amt);
+    return api.giveItem(t, e, i.amt, i.att), "preventCraft";
+  }
+}
+
+function onMobKilledOtherMob(t, e) {
+  if (minecarts.includes(e)) minecarts = minecarts.filter(t => t.id != e);
+}
+
+function onMobDespawned(t) {
+  if (minecarts.includes(t)) minecarts = minecarts.filter(e => e.id != t);
+}
+
+onPlayerSpawnMob = (t, e) => {
+  if ("TNT Minecart" == api.getMobSetting(e, "name")) {
+    api.setMobSetting(e, "onDeathItemDrops", [{ itemName: "Raw Porkchop", probabilityOfDrop: 0, dropMinAmount: 1, dropMaxAmount: 3 }]);
+    api.setMobSetting(e, "walkingSpeedMultiplier", 0);
+    api.setMobSetting(e, "runningSpeedMultiplier", 0);
+    api.setMobSetting(e, "metaInfo", "tnt-minecart");
+    api.setMobSetting(e, "attackRadius", 0);
+    api.setMobSetting(e, "jumpMultiplier", 0);
+    api.setMobSetting(e, "name", "");
+    api.setMobSetting(e, "idleSound", null);
+    __initMobs__.push({ id: e, time: ticks });
+    minecarts.push({ id: e, speed: 0, lastRot: { x: 0, z: 0 } });
+  }
+};
+
+onPlayerDamagingMob = (t, e, i) => {
+  let o = api.getMobSetting(e, "metaInfo");
+  if ("Draugr Zombie" != api.getEntityType(e) || "tnt-minecart" != o) return;
+
+  let [n, s, r] = api.getPosition(e);
+  const l = Math.min(10, 6 + Math.floor(i / 10));
+  const p = api.getEntitiesInRect([n - l, s - l, r - l], [n + l, s + l, r + l]);
+
+  // Apply explosion damage to all nearby players
+  for (const i of p) {
+    if (i === e) continue;
+    if ("Player" != api.getEntityType(i)) continue;
+    const [a, o, p] = api.getPosition(i);
+    const m = a - n, c = o - s, u = p - r;
+    const d = Math.sqrt(m * m + c * c + u * u);
+    if (d > l || 0 === d) continue;
+    const f = 1 - d / l;
+    const M = Math.ceil(100 * f);
+    api.attemptApplyDamage({ eId: t, hitEId: i, attemptedDmgAmt: M, withItem: "Gray Quick Paintball Explosive Item", isTrueDamage: false, broadcastEntityHurt: true });
+    const b = 30 * f, g = m / d * b, y = 15 * f, k = u / d * b;
+    api.applyImpulse(i, g, y, k);
+  }
+
+  // Explosion particle effect
+  s += 1;
+  api.playParticleEffect({
+    dir1: [-1,-1,-1], dir2: [1,1,1],
+    pos1: [n, s, r], pos2: [n, s, r],
+    texture: "generic_2", minLifeTime: 1, maxLifeTime: 1.5,
+    minEmitPower: 30, maxEmitPower: 40, minSize: 0.25, maxSize: 0.35,
+    manualEmitCount: 750, gravity: [0, -1, 0],
+    colorGradients: [{ timeFraction: 0, minColor: [255,255,255,1], maxColor: [100,100,100,0.5] }],
+    velocityGradients: [{ timeFraction: 0, factor: 1, factor2: 1 }],
+    blendMode: 1
+  });
+
+  api.despawnMob(e);
+  minecarts = minecarts.filter(t => t.id != e);
+  __initMobs__ = __initMobs__.filter(t => t.id != e);
+  api.broadcastSound("cannonFire3", 1, 1);
+};</pre></div></div>
+</div></div>
+
+<!-- ═══════════ CRAFTABLE GUNS ═══════════ -->
+<div id="page-craftableguns" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#128299;</span>
+    <div class="page-title">// CRAFTABLE GUNS</div>
+    <div class="page-sub">WORKBENCH &#8226; AK-47 &#8226; M16 &#8226; AWP &#8226; MINIGUN &#8226; AMMO</div>
+    <div class="page-desc">Adds crafting recipes at the Workbench for AK-47, M16, MP40, TAR-21, M1911, Double Barrel, AWP, Minigun and Ammo. Use this as a Code Block on the player who should unlock the recipes.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">CODE BLOCK</span><button class="copy-btn" id="b18" onclick="copyIt('p18','b18')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p18">// --- CRAFTABLE GUNS ---
+// Run this on the player who should have access to gun crafting recipes
+
+// AK-47 — 12 Iron Bars + 4 Moonstone
+api.editItemCraftingRecipes(myId, "AK-47|RequiresAmmo", [{
+  requires: [{ items: ["Iron Bar"], amt: 12 }, { items: ["Moonstone"], amt: 4 }],
+  produces: 1, station: "Workbench"
+}]);
+
+// M16 — 12 Iron Bars + 4 Moonstone
+api.editItemCraftingRecipes(myId, "M16|RequiresAmmo", [{
+  requires: [{ items: ["Iron Bar"], amt: 12 }, { items: ["Moonstone"], amt: 4 }],
+  produces: 1, station: "Workbench"
+}]);
+
+// MP40 — 12 Iron Bars + 4 Moonstone
+api.editItemCraftingRecipes(myId, "MP40|RequiresAmmo", [{
+  requires: [{ items: ["Iron Bar"], amt: 12 }, { items: ["Moonstone"], amt: 4 }],
+  produces: 1, station: "Workbench"
+}]);
+
+// TAR-21 — 8 Iron Bars + 4 Moonstone
+api.editItemCraftingRecipes(myId, "TAR-21|RequiresAmmo", [{
+  requires: [{ items: ["Iron Bar"], amt: 8 }, { items: ["Moonstone"], amt: 4 }],
+  produces: 1, station: "Workbench"
+}]);
+
+// M1911 — 4 Iron Bars + 4 Moonstone
+api.editItemCraftingRecipes(myId, "M1911|RequiresAmmo", [{
+  requires: [{ items: ["Iron Bar"], amt: 4 }, { items: ["Moonstone"], amt: 4 }],
+  produces: 1, station: "Workbench"
+}]);
+
+// Double Barrel — 10 Iron Bars + 4 Moonstone
+api.editItemCraftingRecipes(myId, "Double Barrel|RequiresAmmo", [{
+  requires: [{ items: ["Iron Bar"], amt: 10 }, { items: ["Moonstone"], amt: 4 }],
+  produces: 1, station: "Workbench"
+}]);
+
+// AWP — 10 Iron Bars + 4 Moonstone
+api.editItemCraftingRecipes(myId, "AWP|RequiresAmmo", [{
+  requires: [{ items: ["Iron Bar"], amt: 10 }, { items: ["Moonstone"], amt: 4 }],
+  produces: 1, station: "Workbench"
+}]);
+
+// Minigun — 24 Iron + 16 Moonstone + 2 Gold + 1 Diamond
+api.editItemCraftingRecipes(myId, "Minigun|RequiresAmmo", [{
+  requires: [
+    { items: ["Iron Bar"],  amt: 24 },
+    { items: ["Moonstone"], amt: 16 },
+    { items: ["Gold Bar"],  amt: 2  },
+    { items: ["Diamond"],   amt: 1  }
+  ],
+  produces: 1, station: "Workbench"
+}]);
+
+// Ammo — 1 Coal + 4 Iron Bars + 2 Gold Bars = 3 Ammo
+api.editItemCraftingRecipes(myId, "Ammo", [{
+  requires: [
+    { items: ["Coal"],     amt: 1 },
+    { items: ["Iron Bar"], amt: 4 },
+    { items: ["Gold Bar"], amt: 2 }
+  ],
+  produces: 3, station: "Workbench"
+}]);</pre></div></div>
+</div></div>
+
+<!-- ═══════════ RESTOCK UHC KIT ═══════════ -->
+<div id="page-restock" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#127959;&#65039;</span>
+    <div class="page-title">// ON /RESTOCK YOU GET UHC KIT</div>
+    <div class="page-sub">CHAT COMMAND &#8226; DIAMOND ARMOR &#8226; ENCHANTED TOOLS &#8226; POTIONS</div>
+    <div class="page-desc">Players type /restock in chat to receive a full UHC kit: Diamond armor with Protection and Health Regen, enchanted Diamond Sword, Pickaxe and Axe, Nets, Diamond Spikes, food, and healing potions.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b19" onclick="copyIt('p19','b19')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p19">onPlayerChat = (playerId, message) => {
+  if (message === "/restock") {
+
+    // Clear existing inventory
+    api.clearInventory(playerId);
+
+    // --- ARMOR (slots 46-50) ---
+    const armorEnchants = {
+      enchantments: { Protection: 3, "Health Regen": 2 },
+      enchantmentTier: "Tier 5"
+    };
+
+    api.setItemSlot(playerId, 46, "Diamond Helmet",     1, { customAttributes: armorEnchants });
+    api.setItemSlot(playerId, 47, "Diamond Chestplate", 1, { customAttributes: armorEnchants });
+    api.setItemSlot(playerId, 48, "Diamond Gauntlets",  1, { customAttributes: armorEnchants });
+    api.setItemSlot(playerId, 49, "Diamond Leggings",   1, { customAttributes: armorEnchants });
+    api.setItemSlot(playerId, 50, "Diamond Boots",      1, { customAttributes: armorEnchants });
+
+    // --- WEAPONS & TOOLS ---
+    api.giveItem(playerId, "Diamond Sword", 1, {
+      customAttributes: {
+        enchantments: { Damage: 2, "Attack Speed": 3 },
+        enchantmentTier: "Tier 5"
+      }
+    });
+
+    api.giveItem(playerId, "Diamond Pickaxe", 1, {
+      customAttributes: {
+        enchantments: { "Break Speed": 3, Momentum: 2 },
+        enchantmentTier: "Tier 5"
+      }
+    });
+
+    api.giveItem(playerId, "Diamond Axe", 1, {
+      customAttributes: {
+        enchantments: { "Break Speed": 3, Momentum: 2 },
+        enchantmentTier: "Tier 5"
+      }
+    });
+
+    // --- COMBAT ITEMS ---
+    api.giveItem(playerId, "Net", 600);
+    api.giveItem(playerId, "Diamond Spikes", 400);
+
+    // --- FOOD ---
+    api.giveItem(playerId, "Corn", 300);
+    api.giveItem(playerId, "Pear", 100);
+
+    // --- POTIONS ---
+    api.giveItem(playerId, "Splash Instant Healing Potion II", 32);
+    api.giveItem(playerId, "Splash Weakness Potion II", 7);
+
+    // --- CONFIRMATION MESSAGE ---
+    api.sendMessage(playerId, "You have been fully restocked!", { color: "orange" });
+
+    return false;
+  }
+  return true;
+};</pre></div></div>
+</div></div>
+
+<!-- ═══════════ CUSTOM SHOP ═══════════ -->
+<div id="page-customshop" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#127978;</span>
+    <div class="page-title">// CUSTOM SHOP</div>
+    <div class="page-sub">GOLD COINS &#8226; BUILDING BLOCKS &#8226; PVP ITEMS &#8226; COIN EXCHANGE</div>
+    <div class="page-desc">A full Gold Coin shop with three categories: Building Blocks, PVP and Combat, and a Coin Exchange for selling resources. Gold Coins can be crafted with 2 Gold Bars at a Workbench. Add your own items by following the pattern in each category.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b20" onclick="copyIt('p20','b20')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p20">// Gold Coin crafting recipe: 2 Gold Bars = 1 Gold Coin
+// Add this inside an onPlayerJoin or a code block:
+// api.editItemCraftingRecipes(id, "Gold Coin", [{ requires: [{ items: ["Gold Bar"], amt: 2 }], produces: 1, station: "Workbench" }]);
+
+// -------------------------------------------------------
+// SHOP BACKEND — handles all purchase transactions
+// -------------------------------------------------------
+onPlayerBoughtShopItem = (id, cKey, iKey, item, input) => {
+  // Covers all active shop category keys
+  if (['a', 'b', 'c', 'd', 'e', 'f'].includes(cKey)) {
+    let cost = +item.buyButtonText[1].str;
+
+    // Check the player has enough currency
+    if (api.getInventoryItemAmount(id, item.currency) >= cost) {
+      api.removeItemName(id, item.currency, cost);
+      api.giveItem(id, iKey, item.amount);
+    }
+  }
+};
+
+// -------------------------------------------------------
+// CATEGORY SETUP
+// -------------------------------------------------------
+api.configureShopCategory('d', { customTitle: 'BUILDING BLOCKS',       sortPriority: 3 });
+api.configureShopCategory('e', { customTitle: 'PVP AND COMBAT',         sortPriority: 2 });
+api.configureShopCategory('f', { customTitle: 'COIN EXCHANGE (SELL)',   sortPriority: 1 });
+
+// -------------------------------------------------------
+// CATEGORY D — BUILDING BLOCKS
+// -------------------------------------------------------
+api.createShopItem('d', 'Oak Planks', {
+  image: 'Oak Planks', currency: 'Gold Coin', amount: 64,
+  buyButtonText: [{ str: 'Costs: ' }, { str: '40' }, { icon: 'Gold Coin' }],
+  customTitle: 'Oak Planks (Full Stack)',
+  description: '64x Basic wood for building.',
+  sortPriority: 100
+});
+
+api.createShopItem('d', 'Stone', {
+  image: 'Stone', currency: 'Gold Coin', amount: 32,
+  buyButtonText: [{ str: 'Costs: ' }, { str: '50' }, { icon: 'Gold Coin' }],
+  customTitle: 'Stone Blocks',
+  description: '32x Hard building blocks.',
+  sortPriority: 99
+});
+
+api.createShopItem('d', 'Glass', {
+  image: 'Glass', currency: 'Gold Coin', amount: 16,
+  buyButtonText: [{ str: 'Costs: ' }, { str: '80' }, { icon: 'Gold Coin' }],
+  customTitle: 'Glass',
+  description: '16x See-through windows.',
+  sortPriority: 98
+});
+
+api.createShopItem('d', 'Obsidian', {
+  image: 'Obsidian', currency: 'Gold Coin', amount: 1,
+  buyButtonText: [{ str: 'Costs: ' }, { str: '250' }, { icon: 'Gold Coin' }],
+  customTitle: 'Obsidian',
+  description: 'Strongest block in the game.',
+  sortPriority: 97
+});
+
+// -------------------------------------------------------
+// CATEGORY E — PVP AND COMBAT
+// -------------------------------------------------------
+api.createShopItem('e', 'Bow', {
+  image: 'Diamond Crossbow', currency: 'Gold Coin', amount: 1,
+  buyButtonText: [{ str: 'Costs: ' }, { str: '400' }, { icon: 'Gold Coin' }],
+  customTitle: 'Diamond Crossbow',
+  description: 'Snipe your enemies from afar.',
+  sortPriority: 90
+});
+
+api.createShopItem('e', 'Arrow', {
+  image: 'Arrow', currency: 'Gold Coin', amount: 32,
+  buyButtonText: [{ str: 'Costs: ' }, { str: '150' }, { icon: 'Gold Coin' }],
+  customTitle: 'Arrows (32x)',
+  description: 'Ammo for your bow.',
+  sortPriority: 89
+});
+
+api.createShopItem('e', 'Baked Potato', {
+  image: 'Baked Potato', currency: 'Gold Coin', amount: 1,
+  buyButtonText: [{ str: 'Costs: ' }, { str: '20' }, { icon: 'Gold Coin' }],
+  customTitle: 'Baked Potato',
+  description: 'Ultra healing and defense buff.',
+  sortPriority: 88
+});
+
+api.createShopItem('e', 'Cobweb', {
+  image: 'Cobweb', currency: 'Gold Coin', amount: 5,
+  buyButtonText: [{ str: 'Costs: ' }, { str: '45' }, { icon: 'Gold Coin' }],
+  customTitle: 'Cobwebs',
+  description: 'Slow down your enemies!',
+  sortPriority: 87
+});
+
+// -------------------------------------------------------
+// CATEGORY F — COIN EXCHANGE (sell items for Gold Coins)
+// -------------------------------------------------------
+api.createShopItem('f', 'Gold Coin', {
+  image: 'Gold Coin', currency: 'Maple Log', amount: 25,
+  buyButtonText: [{ str: 'Costs: ' }, { str: '100' }, { icon: 'Wood' }],
+  customTitle: 'Sell Wood for Gold',
+  description: 'Exchange 100 Wood for 25 Gold Coins.',
+  sortPriority: 50
+});
+
+api.createShopItem('f', 'Gold Coin', {
+  image: 'Gold Coin', currency: 'Gold Bar', amount: 4,
+  buyButtonText: [{ str: 'Costs: ' }, { str: '8' }, { icon: 'Wood' }],
+  customTitle: 'Sell Gold Bars for Coins',
+  description: 'Exchange 8 Gold Bars for 4 Gold Coins.',
+  sortPriority: 49
+});</pre></div></div>
+</div></div>
+
+<!-- ═══════════ CUSTOM EFFECT ON EACH CHUNK ═══════════ -->
+<div id="page-chunkeffects" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#127774;</span>
+    <div class="page-title">// CUSTOM EFFECT ON EACH CHUNK</div>
+    <div class="page-sub">RANDOM EFFECTS &#8226; 32 BLOCK CHUNKS &#8226; CHANGES ON MOVE</div>
+    <div class="page-desc">Divides the world into 32-block chunks and assigns each chunk a random effect from a full list including Speed, Poison, Blindness, Wall Climbing, Air Walk and more. When a player moves into a new chunk their old effect is removed and the new chunk effect is applied.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b21" onclick="copyIt('p21','b21')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p21">const CHUNK_SIZE = 32;  // size of each chunk in blocks
+
+let chunkEffects = {};  // stores which effect is assigned to each chunk
+let playerState  = {};  // tracks each player's current chunk and effect
+
+// Full list of possible effects that can appear in chunks
+const EFFECTS = [
+  "Speed",
+  "Jump Boost",
+  "Haste",
+  "Hydrated",
+  "Invisible",
+  "Poisoned",
+  "Slowness",
+  "Weakness",
+  "Health Regen",
+  "Double Jump",
+  "Heat Resistance",
+  "Thief",
+  "X-Ray Vision",
+  "Mining Yield",
+  "Brain Rot",
+  "Feather Falling",
+  "Bounciness",
+  "Wall Climbing",
+  "Air Walk",
+  "Pickpocketer",
+  "Lifesteal",
+  "Blindness",
+  "Thorns",
+  "Poopy"
+];
+
+function getChunkCoord(v) {
+  return Math.floor(v / CHUNK_SIZE);
+}
+
+function getChunkKey(pos) {
+  let cx = getChunkCoord(pos[0]);
+  let cy = getChunkCoord(pos[1]);
+  let cz = getChunkCoord(pos[2]);
+  return cx + "," + cy + "," + cz;
+}
+
+function randomEffect() {
+  return EFFECTS[Math.floor(Math.random() * EFFECTS.length)];
+}
+
+function forceEffect(playerId, effectName) {
+  let current = api.getEffects(playerId);
+  if (!current.includes(effectName)) {
+    api.applyEffect(playerId, effectName, null, { inbuiltLevel: 1 });
+  }
+}
+
+function removeEffect(playerId, effectName) {
+  api.removeEffect(playerId, effectName);
+}
+
+tick = () => {
+  let players = api.getPlayerIds();
+  if (!players || players.length === 0) {
+    chunkEffects = {};
+    playerState = {};
+    return;
+  }
+
+  for (let id of players) {
+    let pos = api.getPosition(id);
+    if (!pos) continue;
+
+    let chunkKey = getChunkKey(pos);
+
+    // Assign a random effect to this chunk if it doesn't have one yet
+    if (!chunkEffects[chunkKey]) {
+      chunkEffects[chunkKey] = randomEffect();
+    }
+
+    let effect = chunkEffects[chunkKey];
+    let state  = playerState[id];
+
+    // New player entering — apply the chunk effect
+    if (!state) {
+      playerState[id] = { chunkKey, effect };
+      forceEffect(id, effect);
+      continue;
+    }
+
+    // Player moved to a different chunk — swap effects
+    if (state.chunkKey !== chunkKey) {
+      removeEffect(id, state.effect);
+      playerState[id] = { chunkKey, effect };
+      forceEffect(id, effect);
+      continue;
+    }
+
+    // Player is still in the same chunk — keep effect active
+    forceEffect(id, effect);
+  }
+};</pre></div></div>
+</div></div>
+
+<!-- ═══════════ PHYSICS FOR SAND ═══════════ -->
+<div id="page-sandfalls" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#127757;</span>
+    <div class="page-title">// PHYSICS FOR SAND</div>
+    <div class="page-sub">FALLING BLOCKS &#8226; GRAVITY &#8226; CHAIN REACTIONS &#8226; SAND &#8226; RED SAND &#8226; DIAMOND ORE</div>
+    <div class="page-desc">Real Minecraft-style falling block physics. Sand, Red Sand and Diamond Ore fall floor by floor when unsupported. Supports gravity acceleration, max fall speed, chain reactions when blocks are removed below, negative Y landing, and save/load persistence. Add any block name to GRAVITY_BLOCKS to make it fall.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b22" onclick="copyIt('p22','b22')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p22">// Add any block names here to make them fall with gravity
+const GRAVITY_BLOCKS      = ["Sand", "Red Sand", "Diamond Ore"];
+
+const TICKS_PER_UPDATE    = 1;     // how many ticks between physics updates (1 = every tick)
+const ACCEL               = 0.6;   // gravity acceleration added to vy each update
+const MAX_STEP            = 4;     // max blocks a falling block can move in one update
+const SCAN_HEIGHT         = 32;    // blocks above a removal to scan for unsupported gravity blocks
+const PERSIST_KEY         = "falling_blocks_state_v1";
+const SAFETY_LIMIT_PER_TICK = 500; // max falling blocks processed per tick (lag prevention)
+
+const FALL_UNITS_PER_TICK = 1;     // block units moved per tick (keep as integer >= 1)
+const FALL_TO_NEGATIVE    = true;  // allow falling past y=0 into negative y values
+const MIN_WORLD_Y         = -100;  // world bottom clamp when FALL_TO_NEGATIVE is true
+const NEGATIVE_STOP_Y     = -5;    // blocks land here if they reach negative Y (set null to disable)
+
+// ---- STATE ----
+let fallingMap   = new Map();  // key "x,y,z" -> { x, y, z, type, vy }
+let tickCounter  = 0;
+
+// ---- HELPERS ----
+function key(x, y, z)      { return `${x},${y},${z}`; }
+function parseKey(k)        { const [x, y, z] = k.split(',').map(Number); return { x, y, z }; }
+
+function safeGetBlock(x, y, z) {
+  if (typeof api.getBlock === 'function') return api.getBlock(x, y, z);
+  return null;
+}
+function safeSetBlock(x, y, z, block) {
+  if (typeof api.setBlock === 'function') return api.setBlock(x, y, z, block);
+}
+
+function isReplaceableBlock(x, y, z) {
+  const b = safeGetBlock(x, y, z);
+  if (!b) return true;
+  if (typeof b === 'string') return (b === "Air" || b === "" || b === null);
+  if (typeof b.name === 'string') return (b.name === "Air" || b.name === "");
+  if (b.type) return b.type === "Air";
+  return false;
+}
+
+function isGravityBlockType(b) {
+  if (!b) return false;
+  if (typeof b === 'string') return GRAVITY_BLOCKS.includes(b);
+  if (typeof b.name === 'string') return GRAVITY_BLOCKS.includes(b.name);
+  return false;
+}
+
+// ---- CORE LOGIC ----
+
+function startFalling(x, y, z, type) {
+  const k = key(x, y, z);
+  if (fallingMap.has(k)) return;  // already falling
+  safeSetBlock(x, y, z, "Air");  // remove from world
+  fallingMap.set(k, { x, y, z, type, vy: 0 });
+}
+
+function landBlock(entry, landY) {
+  safeSetBlock(entry.x, landY, entry.z, entry.type);
+  fallingMap.delete(key(entry.x, entry.y, entry.z));
+}
+
+function processFallingEntry(oldKey, entry) {
+  entry.vy += ACCEL;
+  let rawSteps = Math.floor(entry.vy);
+  if (rawSteps >  MAX_STEP) rawSteps =  MAX_STEP;
+  if (rawSteps < -MAX_STEP) rawSteps = -MAX_STEP;
+
+  const perTick = FALL_UNITS_PER_TICK;
+  let steps = 0;
+  if (rawSteps > 0)       steps = Math.min(rawSteps,  perTick);
+  else if (rawSteps < 0)  steps = Math.max(rawSteps, -perTick);
+
+  if (steps === 0) return false;
+
+  const minY = MIN_WORLD_Y;
+
+  // Downward movement
+  if (steps > 0) {
+    for (let s = 1; s <= steps; s++) {
+      const targetY = entry.y - 1;
+
+      // Hit world bottom
+      if (targetY <= minY) {
+        landBlock(entry, NEGATIVE_STOP_Y !== null ? NEGATIVE_STOP_Y : minY);
+        return true;
+      }
+
+      if (isReplaceableBlock(entry.x, targetY, entry.z)) {
+        // Move block one step down visually
+        safeSetBlock(entry.x, targetY, entry.z, entry.type);
+        try {
+          const prev = safeGetBlock(entry.x, entry.y, entry.z);
+          if (prev) {
+            const name = typeof prev === 'string' ? prev : prev.name;
+            if (name === entry.type) safeSetBlock(entry.x, entry.y, entry.z, "Air");
+          }
+        } catch (e) {}
+
+        fallingMap.delete(key(entry.x, entry.y, entry.z));
+        entry.y = targetY;
+        fallingMap.set(key(entry.x, entry.y, entry.z), entry);
+        entry.vy -= 1;
+      } else {
+        // Solid block below — land on top
+        landBlock(entry, targetY + 1);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // Upward movement (edge case — vy went negative)
+  if (steps < 0) {
+    const absSteps = Math.abs(steps);
+    for (let s = 1; s <= absSteps; s++) {
+      const targetY = entry.y + 1;
+      if (!isReplaceableBlock(entry.x, targetY, entry.z)) {
+        safeSetBlock(entry.x, entry.y, entry.z, entry.type);
+        fallingMap.delete(oldKey);
+        return true;
+      }
+      safeSetBlock(entry.x, targetY, entry.z, entry.type);
+      try {
+        const prev = safeGetBlock(entry.x, entry.y, entry.z);
+        if (prev) {
+          const name = typeof prev === 'string' ? prev : prev.name;
+          if (name === entry.type) safeSetBlock(entry.x, entry.y, entry.z, "Air");
+        }
+      } catch (e) {}
+      fallingMap.delete(key(entry.x, entry.y, entry.z));
+      entry.y = targetY;
+      fallingMap.set(key(entry.x, entry.y, entry.z), entry);
+      entry.vy -= steps;
+    }
+    return false;
+  }
+
+  return false;
+}
+
+function runPhysicsStep() {
+  if (fallingMap.size === 0) return;
+  let processed = 0;
+  const keys = Array.from(fallingMap.keys());
+  for (const k of keys) {
+    if (processed >= SAFETY_LIMIT_PER_TICK) break;
+    const entry = fallingMap.get(k);
+    if (!entry) continue;
+    processFallingEntry(k, entry);
+    processed++;
+  }
+}
+
+// Scan column above (x, y, z) and start falling any unsupported gravity blocks
+function scanAboveAndTrigger(x, y, z) {
+  for (let yy = y + 1; yy <= y + SCAN_HEIGHT; yy++) {
+    const b = safeGetBlock(x, yy, z);
+    if (!b) continue;
+    if (isGravityBlockType(b)) {
+      if (isReplaceableBlock(x, yy - 1, z)) {
+        startFalling(x, yy, z, typeof b === 'string' ? b : b.name);
+      }
+    }
+  }
+}
+
+// ---- CALLBACKS ----
+
+function tick() {
+  tickCounter++;
+  if (tickCounter % TICKS_PER_UPDATE !== 0) return;
+  runPhysicsStep();
+}
+
+function onPlayerChangeBlock(playerId, x, y, z, oldBlock, newBlock) {
+  // If a gravity block was just placed and has nothing below it — start falling
+  if (newBlock && isGravityBlockType(newBlock)) {
+    if (isReplaceableBlock(x, y - 1, z)) {
+      startFalling(x, y, z, typeof newBlock === 'string' ? newBlock : newBlock.name);
+    }
+  }
+  // If any block was removed — scan above for newly unsupported gravity blocks
+  if (oldBlock && !isGravityBlockType(newBlock)) {
+    scanAboveAndTrigger(x, y, z);
+  }
+}
+
+function onWorldChangeBlock(x, y, z, oldBlock, newBlock) {
+  onPlayerChangeBlock(null, x, y, z, oldBlock, newBlock);
+}
+
+// ---- SAVE / LOAD ----
+
+function saveState() {
+  if (typeof api.writeSaveData === 'function') {
+    try { api.writeSaveData(PERSIST_KEY, JSON.stringify(Array.from(fallingMap.entries()))); }
+    catch (e) { console.error('Failed to save falling blocks', e); }
+  }
+}
+
+function loadState() {
+  if (typeof api.readSaveData === 'function') {
+    try {
+      const raw = api.readSaveData(PERSIST_KEY);
+      if (!raw) return;
+      fallingMap = new Map(JSON.parse(raw));
+    } catch (e) { console.error('Failed to load falling blocks', e); }
+  }
+}
+
+// Initialise on load
+(function init() { loadState(); })();
+
+this.tick                = tick;
+this.onPlayerChangeBlock = onPlayerChangeBlock;
+this.onWorldChangeBlock  = onWorldChangeBlock;
+this.doPeriodicSave      = saveState;</pre></div></div>
+</div></div>
+
+<!-- ═══════════ SNOW GOLEM CODE ═══════════ -->
+<div id="page-snowgolem" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#9924;</span>
+    <div class="page-title">// SNOW GOLEM CODE</div>
+    <div class="page-sub">SUMMON &#8226; PUMPKIN HEAD &#8226; SNOWBALL ATTACK &#8226; SNOW TRAIL</div>
+    <div class="page-desc">Place a Carved Pumpkin on top of 2 Snow blocks to automatically summon a Snow Golem mob. It has a pumpkin head skin, throws snowballs, leaves a snow trail beneath it, and drops Snowballs and a Carved Pumpkin on death.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b23" onclick="copyIt('p23','b23')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p23">var s = null;            // current Snow Golem mob ID
+var sj = 0;             // spawn timestamp
+var clearPos = null;     // block position to clear after spawn
+var lastSkinUpdate = 0;  // last skin update time in ms
+
+// ---- Check if mob is still valid ----
+function v(i) {
+  try { api.getPosition(i); return true; }
+  catch (e) { return false; }
+}
+
+// ---- Detect Pumpkin + Snow + Snow stack and summon golem ----
+function onPlayerChangeBlock(p, x, y, z, f, t) {
+  if (
+    t.includes("Carved Pumpkin") &&
+    api.getBlock([x, y - 1, z]) == "Snow" &&
+    api.getBlock([x, y - 2, z]) == "Snow"
+  ) {
+    // Spawn the golem mob
+    s = api.attemptSpawnMob(
+      "Draugr Skeleton",
+      x, y - 1, z,
+      { name: "Snow Golem" }
+    );
+
+    api.setTargetedPlayerSettingForEveryone(s, "canSee", true, true);
+    sj = api.now();
+    clearPos = [x, y, z];   // mark blocks for removal
+    lastSkinUpdate = 0;
+  }
+}
+
+// ---- Tick: remove summon blocks, apply skin, create snow trail ----
+function tick() {
+
+  // Remove the 3 summon blocks once after spawn
+  if (clearPos) {
+    let [x, y, z] = clearPos;
+    api.setBlock([x, y,     z], "Air");
+    api.setBlock([x, y - 1, z], "Air");
+    api.setBlock([x, y - 2, z], "Air");
+    clearPos = null;
+  }
+
+  if (!v(s)) return;
+
+  // Apply initial mob settings shortly after spawn
+  if (sj !== "c" && api.now() - sj > 250) {
+    api.setTargetedPlayerSettingForEveryone(s, "canSee", true, true);
+    api.setTargetedPlayerSettingForEveryone(s, "killfeedColour", "white", true);
+    api.setTargetedPlayerSettingForEveryone(s, "nameTagInfo",
+      { backgroundColor: "rgba(0,0,0,0)", content: [] }, true
+    );
+    api.setMobSetting(s, "attackDamage", 4);
+    sj = "c";
+  }
+
+  // Update skin every 1 second
+  if (api.now() - lastSkinUpdate > 1000) {
+    api.setMobSetting(s, "heldItemName",   "Air");
+    api.setMobSetting(s, "name",           "Snow Golem");
+    api.setMobSetting(s, "attackItemName", "Snowball");
+
+    api.setMobSetting(s, "onDeathItemDrops", [
+      { itemName: "Snowball",       probabilityOfDrop: 1, dropMinAmount: 0,  dropMaxAmount: 15 },
+      { itemName: "Carved Pumpkin", probabilityOfDrop: 1, dropMinAmount: 1,  dropMaxAmount: 1  }
+    ]);
+
+    // Carved Pumpkin head
+    api.updateEntityNodeMeshAttachment(s, "HeadMesh", "BloxdBlock",
+      { blockName: "Carved Pumpkin", size: 0.8, meshOffset: [0, 0, 0] },
+      [0, 0.25, 0], [3.14159, 3.14159, 3.14159]
+    );
+
+    // Snow body
+    api.updateEntityNodeMeshAttachment(s, "TorsoNode", "BloxdBlock",
+      { blockName: "Snow", size: 1.1, meshOffset: [0, 0, 0] },
+      [0, 0, 0], [0, 0, 0]
+    );
+
+    lastSkinUpdate = api.now();
+  }
+
+  // Place Snow block under golem feet as it walks (snow trail)
+  let pos = api.getPosition(s);
+  let bx = Math.floor(pos[0]);
+  let by = Math.floor(pos[1] - 0.5);
+  let bz = Math.floor(pos[2]);
+
+  if (api.getBlock([bx, by, bz]) == "Air") {
+    api.setBlock([bx, by, bz], "Snow");
+  }
+}</pre></div></div>
+</div></div>
+
+<!-- ═══════════ ADMIN COMMANDS ═══════════ -->
+<div id="page-admincommands" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#128737;&#65039;</span>
+    <div class="page-title">// ADMIN COMMANDS</div>
+    <div class="page-sub">!TP &#8226; !KILL &#8226; !HEALTH &#8226; !GIVEITEM &#8226; !BRING &#8226; !FORCERESPAWN</div>
+    <div class="page-desc">Full admin command system. Add player names to allowedUsers to grant access. Supports partial name matching, all/others/specific targeting, and a !cmds help menu. Commands: !tp, !kill, !forcerespawn, !health, !giveitem, !bring.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b24" onclick="copyIt('p24','b24')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p24">onPlayerChat = (id, msg) => {
+  // Only process commands starting with !
+  if (!msg.startsWith('!')) return;
+
+  // Add your username and trusted players here
+  const allowedUsers = ["nako_cst", "INTRUDERRR", "username3", "username4", "username5"];
+
+  const executorName = api.getEntityName(id);
+
+  if (!allowedUsers.includes(executorName)) {
+    api.sendMessage(id, "You are not allowed to use this command.", { color: "red" });
+    return;
+  }
+
+  const args         = msg.split(" ");
+  const lowerCommand = args[0].toLowerCase();
+
+  // ---- !cmds / !commands ----
+  if (["!cmds", "!commands", "!command"].includes(lowerCommand)) {
+    api.sendMessage(id, `Available Commands:
+- !tp / !teleport <player>
+- !kill <all / others / player>
+- !forcerespawn / !respawn <all / others / player>
+- !giveitem <all / others / player> <item> <amount>
+- !health / !hp / !sethp <all / others / player> <amount>
+- !bring <all / player>
+Tip: partial names work (e.g. !tp dra)`, { color: "aqua" });
+    return;
+  }
+
+  // ---- Valid commands map ----
+  const validCommands = {
+    "!tp":          ["!teleport"],
+    "!kill":        [],
+    "!forcerespawn":["!respawn"],
+    "!health":      ["!hp", "!sethp"],
+    "!giveitem":    [],
+    "!bring":       []
+  };
+
+  const isValid = Object.keys(validCommands).some(cmd =>
+    lowerCommand === cmd || validCommands[cmd].includes(lowerCommand)
+  );
+
+  if (!isValid) {
+    api.sendMessage(id, `Unknown command "${args[0]}". Type !cmds for help.`, { color: "red" });
+    return;
+  }
+
+  const primaryCommand = Object.entries(validCommands).reduce((acc, [cmd, alts]) => {
+    return lowerCommand === cmd || alts.includes(lowerCommand) ? cmd : acc;
+  }, lowerCommand);
+
+  // ---- Helper: find player by partial name ----
+  const findPlayer = (partialName) => {
+    const lower   = partialName.toLowerCase();
+    const matches = api.getPlayerIds().filter(pid =>
+      api.getEntityName(pid).toLowerCase().includes(lower)
+    );
+    if (matches.length === 0) return null;
+    if (matches.length > 1)   return { error: true, matches: matches.map(p => api.getEntityName(p)) };
+    return matches[0];
+  };
+
+  const showMultiple = (result, targetName) => {
+    if (result === null) { api.sendMessage(id, `No player found matching "${targetName}".`, { color: "red" }); return true; }
+    if (result.error)    { api.sendMessage(id, `Multiple matches: ${result.matches.join(", ")}`, { color: "red" }); return true; }
+    return false;
+  };
+
+  // ---- !tp ----
+  if (primaryCommand === "!tp") {
+    if (args.length < 2) { api.sendMessage(id, "Usage: !tp <player>", { color: "red" }); return; }
+    const targetName = args.slice(1).join(" ");
+    const result     = findPlayer(targetName);
+    if (showMultiple(result, targetName)) return;
+    api.setPosition(id, ...api.getPosition(result));
+    api.sendMessage(id, `Teleported to ${api.getEntityName(result)}.`, { color: "lime" });
+  }
+
+  // ---- !kill ----
+  if (primaryCommand === "!kill") {
+    const sub = (args[1] || "all").toLowerCase();
+    const targets = sub === "all"
+      ? api.getPlayerIds()
+      : sub === "others"
+        ? api.getPlayerIds().filter(p => p !== id)
+        : null;
+
+    if (targets) {
+      for (const pid of targets) {
+        api.setHealth(pid, 0, undefined, true);
+        api.sendMessage(pid, `You were killed by ${executorName}.`, { color: "red" });
+      }
+      api.sendMessage(id, `Killed ${sub} players.`, { color: "lime" });
+    } else {
+      const targetName = args.slice(1).join(" ");
+      const result     = findPlayer(targetName);
+      if (showMultiple(result, targetName)) return;
+      api.setHealth(result, 0, undefined, true);
+      api.sendMessage(result, `You were killed by ${executorName}.`, { color: "red" });
+      api.sendMessage(id, `Killed ${api.getEntityName(result)}.`, { color: "lime" });
+    }
+  }
+
+  // ---- !forcerespawn ----
+  if (primaryCommand === "!forcerespawn") {
+    const sub = (args[1] || "all").toLowerCase();
+    const targets = sub === "all"
+      ? api.getPlayerIds()
+      : sub === "others"
+        ? api.getPlayerIds().filter(p => p !== id)
+        : null;
+
+    if (targets) {
+      for (const pid of targets) api.forceRespawn(pid);
+      api.sendMessage(id, `Respawned ${sub} players.`, { color: "lime" });
+    } else {
+      const targetName = args.slice(1).join(" ");
+      const result     = findPlayer(targetName);
+      if (showMultiple(result, targetName)) return;
+      api.forceRespawn(result);
+      api.sendMessage(id, `Respawned ${api.getEntityName(result)}.`, { color: "lime" });
+    }
+  }
+
+  // ---- !health ----
+  if (primaryCommand === "!health") {
+    const amount = parseInt(args[args.length - 1]);
+    if (isNaN(amount) || amount <= 0) {
+      api.sendMessage(id, "Enter a valid positive number for health.", { color: "red" }); return;
+    }
+
+    const sub = args.length >= 2 ? args[1].toLowerCase() : "self";
+    const targets = sub === "all"
+      ? api.getPlayerIds()
+      : sub === "others"
+        ? api.getPlayerIds().filter(p => p !== id)
+        : null;
+
+    if (targets) {
+      for (const pid of targets) {
+        api.setHealth(pid, amount, undefined, true);
+        api.sendMessage(pid, `Health set to ${amount}.`, { color: "lime" });
+      }
+      api.sendMessage(id, `Set health to ${amount} for ${sub}.`, { color: "lime" });
+    } else if (args.length > 2) {
+      const targetName = args.slice(1, -1).join(" ");
+      const result     = findPlayer(targetName);
+      if (showMultiple(result, targetName)) return;
+      api.setHealth(result, amount, undefined, true);
+      api.sendMessage(result, `Health set to ${amount}.`, { color: "lime" });
+      api.sendMessage(id, `Set ${api.getEntityName(result)}'s health to ${amount}.`, { color: "lime" });
+    } else {
+      api.setHealth(id, amount, undefined, true);
+      api.sendMessage(id, `Your health set to ${amount}.`, { color: "lime" });
+    }
+  }
+
+  // ---- !giveitem ----
+  if (primaryCommand === "!giveitem") {
+    if (args.length < 4) { api.sendMessage(id, "Usage: !giveitem <player> <item> <amount>", { color: "red" }); return; }
+    const amount     = parseInt(args[args.length - 1]);
+    const itemName   = args.slice(2, -1).join(" ");
+    const targetName = args[1];
+    const result     = findPlayer(targetName);
+    if (showMultiple(result, targetName)) return;
+    if (isNaN(amount) || amount <= 0) { api.sendMessage(id, "Invalid amount.", { color: "red" }); return; }
+
+    const maxStack   = 999;
+    const stacks     = Math.ceil(amount / maxStack);
+    const freeSlots  = api.getInventoryFreeSlotCount(result);
+
+    if (stacks <= freeSlots) {
+      for (let i = 0; i < stacks; i++) {
+        const give = i === stacks - 1 ? amount % maxStack || maxStack : maxStack;
+        api.giveItem(result, itemName, give);
+      }
+      api.sendMessage(id,     `Gave ${amount}x ${itemName} to ${api.getEntityName(result)}.`, { color: "lime" });
+      api.sendMessage(result, `You received ${amount}x ${itemName} from ${executorName}.`,     { color: "lime" });
+    } else {
+      api.sendMessage(id, `Not enough inventory space. Needs ${stacks - freeSlots} more slots.`, { color: "red" });
+    }
+  }
+
+  // ---- !bring ----
+  if (primaryCommand === "!bring") {
+    if (args.length < 2) { api.sendMessage(id, "Usage: !bring <player>", { color: "red" }); return; }
+    const executorPos = api.getPosition(id);
+
+    if (args[1].toLowerCase() === "all") {
+      for (const pid of api.getPlayerIds()) {
+        if (pid === id) continue;
+        api.setPosition(pid, ...executorPos);
+        api.sendMessage(pid, `Teleported to ${executorName}.`, { color: "lime" });
+      }
+      api.sendMessage(id, "Teleported all players to your location.", { color: "lime" });
+      return;
+    }
+
+    const targetName = args.slice(1).join(" ");
+    const result     = findPlayer(targetName);
+    if (showMultiple(result, targetName)) return;
+    api.setPosition(result, ...executorPos);
+    api.sendMessage(result, `Teleported to ${executorName}.`, { color: "lime" });
+    api.sendMessage(id,     `Brought ${api.getEntityName(result)} to your location.`, { color: "lime" });
+  }
+};</pre></div></div>
+</div></div>
+
+<!-- ═══════════ WRITE /REPORT IN THE CHAT ═══════════ -->
+<div id="page-report" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#128680;</span>
+    <div class="page-title">// WRITE /REPORT IN THE CHAT</div>
+    <div class="page-sub">SLASH COMMAND &#8226; SENDS TO ADMIN &#8226; USAGE VALIDATION</div>
+    <div class="page-desc">Players type /report [player] [reason] in chat to send an alert directly to any online admin. Change "adminname" to your in-game username. Includes usage validation and a confirmation message sent back to the reporter.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b25" onclick="copyIt('p25','b25')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p25">playerCommand = (playerId, command, args) => {
+  if (command === "report") {
+
+    // Validate: must have at least a player name AND a reason
+    if (!args || args.length < 2) {
+      api.sendMessage(playerId, "Usage: /report [player] [reason]");
+      return true;
+    }
+
+    const target   = args[0];
+    const reason   = args.slice(1).join(" ");
+    const reporter = api.getName(playerId);
+
+    // Send the report to any admin who is currently online
+    // Change "adminname" to your actual in-game username
+    const players = api.getPlayerIds();
+    for (let p of players) {
+      if (api.getName(p).toLowerCase() === "adminname") {
+        api.sendMessage(p,
+          `Report from ${reporter}:\nPlayer: ${target}\nReason: ${reason}`
+        );
+      }
+    }
+
+    // Confirm to the reporter that their report was sent
+    api.sendMessage(playerId, "Your report has been sent to Admins.");
+    return true;
+  }
+
+  return false;
+};</pre></div></div>
+</div></div>
+
+<!-- ═══════════ CUSTOM CHAT ═══════════ -->
+<div id="page-customchat" class="page">
+<div class="code-page">
+  <button class="back-btn" onclick="goTo('page-home')">&#8592; BACK</button>
+  <div class="page-title-wrap">
+    <span class="page-icon">&#128172;</span>
+    <div class="page-title">// CUSTOM CHAT</div>
+    <div class="page-sub">WHISPER &#8226; PLAYER SELECT &#8226; MUTED TAG &#8226; COOLDOWN &#8226; SHOP UI</div>
+    <div class="page-desc">Full custom chat system using the in-game shop UI. Features private whispers with player dropdown selection, a muted tag toggle, a 1-second cooldown between messages to prevent spam, and a regular chat send button useful for muted players.</div>
+  </div>
+  <div class="code-block-wrap">
+    <div class="code-block-header"><span class="code-block-label">WORLD CODE</span><button class="copy-btn" id="b26" onclick="copyIt('p26','b26')">COPY CODE</button></div>
+    <div class="code-scroll"><pre id="p26">const MAX_CHARS     = 90;            // max characters per message
+const CHAT_COLOR    = "#cef3ff";     // colour for chat name tags
+const COOLDOWN_TICKS = 20;           // ticks between allowed messages (20 ticks = ~1 second)
+
+let shopInitialized = false;
+let whisperTarget   = {};            // who each player is whispering to
+let mutedTagEnabled = {};            // whether the [Muted] tag is shown
+let lastMessageTick = {};            // last tick a player sent a message
+let currentTick     = 0;
+
+const msg    = (p, t) => api.sendMessage(p, [{ str: t, style: { color: CHAT_COLOR } }]);
+const nameOf = id => api.getEntityName(id);
+
+// ---- Set up the shop UI items (only once) ----
+function initializeShop() {
+  if (shopInitialized) return;
+  shopInitialized = true;
+
+  api.configureShopCategory("Chat", {
+    autoSelectCategory: true,
+    customTitle: "Chat",
+    sortPriority: 10
+  });
+
+  // Whisper send button
+  api.createShopItem("Chat", "WhisperSend", {
+    image: "info-circle", sortPriority: 0,
+    customTitle: "Whisper",
+    description: "Send a private message to your selected player.",
+    userInput: { type: "text", placeholderText: "Type whisper message here" },
+    buyButtonText: "Send"
+  });
+
+  // Player selector dropdown for whispers
+  api.createShopItem("Chat", "WhisperSelect", {
+    image: "person", sortPriority: 1,
+    customTitle: "Choose Player",
+    description: "Choose a player to whisper to.",
+    userInput: { type: "dropdown", dropdownOptions: [] },
+    buyButtonText: "Select"
+  });
+
+  // Muted tag toggle
+  api.createShopItem("Chat", "Tags", {
+    image: "volume-slash", sortPriority: 2,
+    customTitle: "Tags",
+    description: "Toggle the [Muted] tag on your messages.",
+    userInput: { type: "dropdown", dropdownOptions: ["No Tags", "Muted"] },
+    buyButtonText: "Apply"
+  });
+
+  // Chat for muted players
+  api.createShopItem("Chat", "ChatMessage", {
+    image: "globe", sortPriority: 3,
+    customTitle: "Chat",
+    description: "Send a message to everyone. Useful if you are muted.",
+    userInput: { type: "text", placeholderText: "Type message here" },
+    buyButtonText: "Send"
+  });
+}
+
+// ---- Keep whisper dropdown up to date ----
+function updateDropdown(p) {
+  const names = api.getPlayerIds().filter(id => id !== p).map(nameOf);
+  api.updateShopItemForPlayer(p, "Chat", "WhisperSelect", {
+    userInput: { type: "dropdown", dropdownOptions: names }
+  });
+}
+
+// ---- Cooldown check ----
+function canSend(p) {
+  if (!lastMessageTick[p]) return true;
+  if (currentTick - lastMessageTick[p] >= COOLDOWN_TICKS) return true;
+  msg(p, "Wait 1 second before sending another message.");
+  return false;
+}
+function recordSend(p) { lastMessageTick[p] = currentTick; }
+
+// ---- Player join ----
+function onPlayerJoin(p) {
+  initializeShop();
+  mutedTagEnabled[p] = false;
+  lastMessageTick[p] = 0;
+  api.getPlayerIds().forEach(updateDropdown);
+}
+
+// ---- Player leave ----
+function onPlayerLeave(p) {
+  const leavingName = nameOf(p);
+  delete mutedTagEnabled[p];
+  delete whisperTarget[p];
+  delete lastMessageTick[p];
+
+  api.getPlayerIds().forEach(id => {
+    if (whisperTarget[id] === leavingName) {
+      delete whisperTarget[id];
+      msg(id, "Whisper target left the game.");
+    }
+    updateDropdown(id);
+  });
+}
+
+// ---- Handle shop purchases ----
+function onPlayerBoughtShopItem(p, category, item, _, input) {
+  if (category !== "Chat") return;
+
+  // Regular chat message
+  if (item === "ChatMessage") {
+    if (!canSend(p)) return;
+    if (!input || input.length > MAX_CHARS)
+      return msg(p, "Message must be 90 characters or less.");
+    recordSend(p);
+    const tag = mutedTagEnabled[p] ? "[Muted] " : "";
+    api.broadcastMessage([
+      { str: tag + nameOf(p) + ": ", style: { color: CHAT_COLOR } },
+      { str: input }
+    ]);
+  }
+
+  // Toggle muted tag
+  if (item === "Tags") {
+    mutedTagEnabled[p] = input === "Muted";
+    msg(p, mutedTagEnabled[p] ? 'Enabled [Muted] tag.' : 'Disabled [Muted] tag.');
+  }
+
+  // Select whisper target
+  if (item === "WhisperSelect") {
+    whisperTarget[p] = input;
+    msg(p, "Whisper target set to: " + input);
+  }
+
+  // Send whisper
+  if (item === "WhisperSend") {
+    if (!canSend(p)) return;
+    if (!input || input.length > MAX_CHARS)
+      return msg(p, "Message must be 90 characters or less.");
+
+    const targetName = whisperTarget[p];
+    if (!targetName) return msg(p, "Select a player to whisper first.");
+
+    const targetId = api.getPlayerIds().find(id => nameOf(id) === targetName);
+    if (!targetId) return msg(p, "Player not found.");
+
+    recordSend(p);
+
+    api.sendMessage(targetId, [
+      { str: "[Whisper] " + nameOf(p) + ": ", style: { color: CHAT_COLOR } },
+      { str: input }
+    ]);
+    api.sendMessage(p, [
+      { str: "[Whisper to " + targetName + "] ", style: { color: CHAT_COLOR } },
+      { str: input }
+    ]);
+  }
+}
+
+// ---- Tick counter for cooldown ----
+function tick() {
+  currentTick++;
+}</pre></div></div>
+</div></div>
+
+<!-- ═══════════ LEARN CODING PAGE ═══════════ -->
+<div id="page-learn" class="page">
+<div class="learn-page">
+  <button class="back-btn" onclick="goTo('page-home')" style="margin-top:28px">&#8592; BACK</button>
+
+  <div class="page-title-wrap">
+    <span class="page-icon">&#128218;</span>
+    <div class="page-title" style="color:var(--purple)">// LEARN CODING</div>
+    <div class="page-sub">BLOXD.IO &#8226; JAVASCRIPT &#8226; WORLD CODE &#8226; CODE BLOCKS</div>
+    <div class="page-desc">Learn Bloxd.io coding so you can make your own custom codes! Coding in Bloxd.io uses JavaScript to control player physics, game rules, and world interaction.</div>
+  </div>
+  <div class="learn-divider"></div>
+
+  <!-- 1. Core Components -->
+  <div class="learn-section">
+    <div class="learn-section-header">1. THE CORE COMPONENTS</div>
+    <div class="learn-section-body">
+      To start coding, being the owner of the world is important. There are 2 main ways to implement code:
+      <br><br>
+      <strong>World Code (F8 Menu)</strong><br>
+      This is the global world script. Access it by pressing <code>Shift + F8</code>. This is where you write callbacks or functions that react to game events.
+      <br><br>
+      <strong>Code Blocks</strong><br>
+      These are special blocks found in the creative menu. Right-click to run their code. They are ideal for triggers and one-off actions on a specific player.
+    </div>
+  </div>
+
+  <!-- 2. Global Variables -->
+  <div class="learn-section">
+    <div class="learn-section-header">2. ESSENTIAL GLOBAL VARIABLES</div>
+    <div class="learn-section-body">
+      These variables are always available when writing Bloxd.io code:
+      <br><br>
+      <strong><code>api</code></strong> — The main object containing all game functions.<br>
+      <strong><code>myId</code> / <code>playerId</code></strong> — The ID of the player who triggered the code.<br>
+      <strong><code>thisPos</code></strong> — The (x, y, z) coordinates of the block triggering the code.<br>
+      <strong><code>ownerId</code></strong> — The database ID of the world owner.
+    </div>
+  </div>
+
+  <!-- 3. World Code -->
+  <div class="learn-section">
+    <div class="learn-section-header">3. HOW TO MAKE WORLD CODE (CALLBACKS)</div>
+    <div class="learn-section-body">
+      Callbacks are functions that fire automatically when something happens in the game. Example — welcome message and speed boost:
+    </div>
+    <div class="code-scroll" style="border-top:1px solid var(--border)"><pre style="color:#8fb3cc">onPlayerJoin = (playerId) => {
+  // Send a welcome message in gold
+  api.sendMessage(playerId, "Welcome to my custom world!", { color: "gold" });
+
+  // Give the player a 2x speed boost
+  api.setClientOption(playerId, "speedMultiplier", 2);
+};</pre></div>
+  </div>
+
+  <!-- 4. Code Block Examples -->
+  <div class="learn-section">
+    <div class="learn-section-header">4. CODE BLOCK EXAMPLES</div>
+    <div class="learn-section-body"><strong>Super Jump</strong></div>
+    <div class="code-scroll" style="border-top:1px solid var(--border)"><pre style="color:#8fb3cc">api.setVelocity(myId, 0, 15, 0);</pre></div>
+    <div class="learn-section-body" style="border-top:1px solid var(--border)"><strong>Healing Station</strong></div>
+    <div class="code-scroll" style="border-top:1px solid var(--border)"><pre style="color:#8fb3cc">api.setHealth(myId, 100);
+api.sendMessage(myId, "You have been fully healed!");</pre></div>
+    <div class="learn-section-body" style="border-top:1px solid var(--border)"><strong>Custom Crafting Recipe</strong></div>
+    <div class="code-scroll" style="border-top:1px solid var(--border)"><pre style="color:#8fb3cc">// Method 1
+api.addItemCraftingRecipes(myId, {
+  consumes: [["Gold Ore", 2], ["Diamond", 1]],
+  produces: [["Crazy Wool", 3]],
+  station: "workbench"
+});
+
+// Method 2
+api.addItemCraftingRecipes(myId, {
+  requires: ["Craft"],
+  items: ["Bread"],
+  amount: 3
+});</pre></div>
+  </div>
+
+  <!-- 5. Helpful API Methods -->
+  <div class="learn-section">
+    <div class="learn-section-header">5. HELPFUL API METHODS</div>
+    <div class="learn-section-body" style="padding-bottom:0">
+      <table class="method-table">
+        <tr>
+          <th>Method</th>
+          <th>What It Does</th>
+        </tr>
+        <tr>
+          <td>api.setClientOption(id, option, value)</td>
+          <td>Changes gravity, speed, jump height or FOV for a player</td>
+        </tr>
+        <tr>
+          <td>api.applyImpulse(id, x, y, z)</td>
+          <td>Pushes a player in a specific direction instantly</td>
+        </tr>
+        <tr>
+          <td>api.broadcastMessage(msg, style)</td>
+          <td>Sends a message to every player in the world</td>
+        </tr>
+        <tr>
+          <td>api.changePlayerItemSkin(id, part, skin)</td>
+          <td>Changes a player's appearance (e.g. wizard skin)</td>
+        </tr>
+        <tr>
+          <td>api.giveItem(id, itemName, amount)</td>
+          <td>Puts an item directly into a player's inventory</td>
+        </tr>
+        <tr>
+          <td>api.getPosition(id)</td>
+          <td>Returns the [x, y, z] position of a player or mob</td>
+        </tr>
+        <tr>
+          <td>api.applyEffect(id, effect, duration, opts)</td>
+          <td>Applies a status effect like Speed or Poison</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 6. Command Handler -->
+  <div class="learn-section">
+    <div class="learn-section-header">6. COMMAND HANDLER (CHAT CONTROLS)</div>
+    <div class="learn-section-body"><strong>Auto Kit Command</strong></div>
+    <div class="code-scroll" style="border-top:1px solid var(--border)"><pre style="color:#8fb3cc">onPlayerChat = (playerId, message) => {
+  if (message === "/kit") {
+    api.giveItem(playerId, "Stone Sword", 1);
+    api.giveItem(playerId, "Bread", 2);
+    api.sendMessage(playerId, "Kit received!", { color: "lime" });
+  }
+};</pre></div>
+    <div class="learn-section-body" style="border-top:1px solid var(--border)"><strong>Economy Based Command (Buy a Minigun)</strong></div>
+    <div class="code-scroll" style="border-top:1px solid var(--border)"><pre style="color:#8fb3cc">onPlayerChat = (playerId, message) => {
+  if (message === "buy gun") {
+    if (api.getItemCount(playerId, "Block of Iron") >= 30) {
+      api.removeItem(playerId, "Block of Iron", 30);
+      api.giveItem(playerId, "Minigun", 1);
+      api.sendMessage(playerId, "You bought a Minigun!", { color: "green" });
+    } else {
+      api.sendMessage(playerId, "Not enough Iron!", { color: "red" });
+    }
+  }
+};</pre></div>
+  </div>
+
+  <!-- 7. Fire Sword Code + Breakdown -->
+  <div class="learn-section">
+    <div class="learn-section-header">7. FIRE SWORD CODE — FULL EXAMPLE WITH LINE BREAKDOWN</div>
+    <div class="learn-section-body">
+      A great example of a real custom weapon effect. When a player holding an item named <code>Fire Sword</code> hits another player, it applies a Poison effect and spawns fire-coloured particles on the victim.
+    </div>
+    <div class="code-scroll" style="border-top:1px solid var(--border)"><pre style="color:#8fb3cc">function onPlayerDamagingOtherPlayer(attacker, damaged, damage, item) {
+  const held = api.getHeldItem(attacker);
+  if (!held || !held.attributes || !held.attributes.customDisplayName) return;
+
+  const name = held.attributes.customDisplayName;
+
+  // Only activate if the weapon is named "Fire Sword"
+  if (name === "Fire Sword") {
+
+    // Apply Poison for 5 seconds
+    api.applyEffect(damaged, "Poisoned", 5000, { icon: "" });
+
+    // Get victim position (offset upward so effect is on their body)
+    let [x, y, z] = api.getPosition(damaged);
+    y += 1;
+
+    // Spawn fire-coloured particles at victim location
+    api.playParticleEffect({
+      dir1: [-1, -1, -1],
+      dir2: [1,  1,  1],
+      pos1: [x,     y,     z    ],
+      pos2: [x + 1, y + 1, z + 1],
+      texture: "glint",
+      minLifeTime: 1,
+      maxLifeTime: 3,
+      minEmitPower: 2,
+      maxEmitPower: 2,
+      minSize: 0.25,
+      maxSize: 0.35,
+      manualEmitCount: 20,
+      gravity: [0, -10, 0],
+      colorGradients: [{
+        timeFraction: 0,
+        minColor: [237, 210,  7, 1],   // yellow
+        maxColor: [247, 147, 15, 1],   // orange
+      }],
+      velocityGradients: [{
+        timeFraction: 0,
+        factor: 1,
+        factor2: 1,
+      }],
+      blendMode: 1,
+    });
+  }
+}</pre></div>
+
+    <!-- Line by line breakdown -->
+    <div class="learn-section-body" style="border-top:1px solid var(--border);padding-bottom:8px">
+      <strong>Line-by-Line Breakdown</strong>
+    </div>
+    <div style="border-top:1px solid var(--border)">
+      <div class="breakdown-row">
+        <div class="breakdown-code">function onPlayerDamagingOtherPlayer(attacker, damaged) { }</div>
+        <div class="breakdown-meaning">Starts the event that triggers whenever a player attacks another player.</div>
+      </div>
+      <div class="breakdown-row">
+        <div class="breakdown-code">const name = held.attributes.customDisplayName;</div>
+        <div class="breakdown-meaning">Checks the attacker's hand and grabs the custom name of their item if it has one.</div>
+      </div>
+      <div class="breakdown-row">
+        <div class="breakdown-code">if (name !== "Fire Sword") return;</div>
+        <div class="breakdown-meaning">If the item is not named exactly "Fire Sword" the script stops immediately to save memory.</div>
+      </div>
+      <div class="breakdown-row">
+        <div class="breakdown-code">api.applyEffect(damaged, "Poisoned", 5000, { icon: "" });</div>
+        <div class="breakdown-meaning">Gives the player who got hit the Poisoned status for 5 seconds (5000 ms).</div>
+      </div>
+      <div class="breakdown-row">
+        <div class="breakdown-code">let [x, y, z] = api.getPosition(damaged);</div>
+        <div class="breakdown-meaning">Locates the exact X, Y, Z coordinates of the player who was hit.</div>
+      </div>
+      <div class="breakdown-row">
+        <div class="breakdown-code">api.playParticleEffect({ ... });</div>
+        <div class="breakdown-meaning">Creates a visual fire effect at the victim's location using the settings inside.</div>
+      </div>
+      <div class="breakdown-row">
+        <div class="breakdown-code">texture: "glint",</div>
+        <div class="breakdown-meaning">Chooses the shiny sparkly texture for the particles.</div>
+      </div>
+      <div class="breakdown-row">
+        <div class="breakdown-code">pos1: [x, y+1, z], pos2: [x+1, y+2, z+1],</div>
+        <div class="breakdown-meaning">Sets the box area where particles appear, offset +1 in height so they appear on the body not the feet.</div>
+      </div>
+      <div class="breakdown-row">
+        <div class="breakdown-code">manualEmitCount: 20,</div>
+        <div class="breakdown-meaning">Spawns exactly 20 particles all at once upon impact.</div>
+      </div>
+      <div class="breakdown-row">
+        <div class="breakdown-code">gravity: [0, -10, 0],</div>
+        <div class="breakdown-meaning">Forces the sparks to fall downward toward the ground.</div>
+      </div>
+      <div class="breakdown-row">
+        <div class="breakdown-code">minColor: [237, 210, 7], maxColor: [247, 147, 15]</div>
+        <div class="breakdown-meaning">Sets the colours to Yellow and Orange to mimic fire visually.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+function goTo(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+function copyIt(preId, btnId) {
+  const text = document.getElementById(preId).innerText;
+  const btn = document.getElementById(btnId);
+  const done = () => { btn.textContent='✓ COPIED!'; btn.classList.add('ok'); setTimeout(()=>{btn.textContent='COPY CODE';btn.classList.remove('ok');},2000); };
+  try {
+    navigator.clipboard.writeText(text).then(done).catch(()=>{fallback(text,done);});
+  } catch(e) { fallback(text, done); }
+}
+function fallback(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  document.execCommand('copy'); document.body.removeChild(ta); done();
+}
+</script>
+</body>
+</html>
